@@ -1,22 +1,33 @@
-const CollaborationOrder = require('../models/CollaborationOrder');
-const Requirement = require('../models/Requirement');
-const { checkCapacityBeforeOrder, updateCompanyOrderStats } = require('./capacityService');
-const { ORDER_STAGES } = require('../config/constants');
+const CollaborationOrder = require("../models/CollaborationOrder");
+const Requirement = require("../models/Requirement");
+const {
+  checkCapacityBeforeOrder,
+  updateCompanyOrderStats,
+} = require("./capacityService");
+const { ORDER_STAGES } = require("../config/constants");
+
+const toStr = (v) => (v == null ? null : String(v));
 
 const generateOrderNumber = () => {
   const date = new Date();
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const random = Math.floor(Math.random() * 10000)
+    .toString()
+    .padStart(4, "0");
   return `CO-${year}${month}${day}-${random}`;
 };
 
-const createOrderFromIntent = async (intent, requirement, operator = 'system') => {
+const createOrderFromIntent = async (
+  intent,
+  requirement,
+  operator = "system",
+) => {
   const capacityCheck = await checkCapacityBeforeOrder(
     intent.toCompanyId,
     intent.capabilityType,
-    intent.proposedQuantity
+    intent.proposedQuantity,
   );
 
   if (!capacityCheck.canAccept) {
@@ -24,19 +35,19 @@ const createOrderFromIntent = async (intent, requirement, operator = 'system') =
   }
 
   const orderNumber = generateOrderNumber();
-  
+
   const deliveryBatches = generateDeliveryBatches(
     intent.proposedQuantity,
     intent.proposedDeliveryCycle,
-    intent.proposedUnit
+    intent.proposedUnit,
   );
 
   const order = new CollaborationOrder({
     orderNumber,
-    requirementId: requirement._id,
-    intentId: intent._id,
-    buyerCompanyId: intent.fromCompanyId,
-    supplierCompanyId: intent.toCompanyId,
+    requirementId: toStr(requirement._id),
+    intentId: toStr(intent._id),
+    buyerCompanyId: toStr(intent.fromCompanyId),
+    supplierCompanyId: toStr(intent.toCompanyId),
     title: requirement.title,
     description: requirement.description,
     capabilityType: intent.capabilityType,
@@ -46,18 +57,20 @@ const createOrderFromIntent = async (intent, requirement, operator = 'system') =
     deliveryCycle: intent.proposedDeliveryCycle,
     deliveryBatches,
     specifications: requirement.specifications,
-    currentStage: 'negotiation',
-    stageHistory: [{
-      stage: 'negotiation',
-      operator
-    }]
+    currentStage: "negotiation",
+    stageHistory: [
+      {
+        stage: "negotiation",
+        operator,
+      },
+    ],
   });
 
   await order.save();
 
-  await Requirement.findByIdAndUpdate(requirement._id, {
-    status: 'matched',
-    $push: { matchedOrders: order._id }
+  await Requirement.findByIdAndUpdate(toStr(requirement._id), {
+    status: "matched",
+    $push: { matchedOrders: toStr(order._id) },
   });
 
   await updateCompanyOrderStats(intent.toCompanyId, true, true);
@@ -69,18 +82,20 @@ const generateDeliveryBatches = (totalQuantity, deliveryCycle, unit) => {
   const batches = [];
   const batchCount = Math.max(1, Math.ceil(deliveryCycle / 7));
   const batchQuantity = Math.ceil(totalQuantity / batchCount);
-  
+
   let remainingQuantity = totalQuantity;
   const startDate = new Date();
 
   for (let i = 0; i < batchCount; i++) {
     const plannedQty = Math.min(batchQuantity, remainingQuantity);
     batches.push({
-      batchNumber: `BATCH-${String(i + 1).padStart(3, '0')}`,
+      batchNumber: `BATCH-${String(i + 1).padStart(3, "0")}`,
       plannedQuantity: plannedQty,
       actualQuantity: 0,
-      plannedDeliveryDate: new Date(startDate.getTime() + (i + 1) * 7 * 24 * 60 * 60 * 1000),
-      status: 'pending'
+      plannedDeliveryDate: new Date(
+        startDate.getTime() + (i + 1) * 7 * 24 * 60 * 60 * 1000,
+      ).toISOString(),
+      status: "pending",
     });
     remainingQuantity -= plannedQty;
   }
@@ -88,47 +103,55 @@ const generateDeliveryBatches = (totalQuantity, deliveryCycle, unit) => {
   return batches;
 };
 
-const advanceStage = async (orderId, targetStage, remarks = '', operator = 'system') => {
-  const order = await CollaborationOrder.findById(orderId);
+const advanceStage = async (
+  orderId,
+  targetStage,
+  remarks = "",
+  operator = "system",
+) => {
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
   if (!order) {
-    throw new Error('Order not found');
+    throw new Error("Order not found");
   }
 
   const currentIndex = ORDER_STAGES.indexOf(order.currentStage);
   const targetIndex = ORDER_STAGES.indexOf(targetStage);
 
   if (targetIndex === -1) {
-    throw new Error('Invalid target stage');
+    throw new Error("Invalid target stage");
   }
 
-  if (targetIndex <= currentIndex && targetStage !== 'terminated') {
-    throw new Error('Can only advance to a later stage');
+  if (targetIndex <= currentIndex && targetStage !== "terminated") {
+    throw new Error("Can only advance to a later stage");
   }
 
-  if (order.status !== 'active' && targetStage !== 'terminated') {
-    throw new Error('Order is not active');
+  if (order.status !== "active" && targetStage !== "terminated") {
+    throw new Error("Order is not active");
   }
 
-  const currentHistory = order.stageHistory.find(h => h.stage === order.currentStage && !h.exitedAt);
+  const currentHistory = (order.stageHistory || []).find(
+    (h) => h.stage === order.currentStage && !h.exitedAt,
+  );
   if (currentHistory) {
-    currentHistory.exitedAt = new Date();
+    currentHistory.exitedAt = new Date().toISOString();
   }
 
-  order.stageHistory.push({
+  (order.stageHistory ||= []).push({
     stage: targetStage,
-    enteredAt: new Date(),
+    enteredAt: new Date().toISOString(),
     remarks,
-    operator
+    operator,
   });
 
   order.currentStage = targetStage;
 
-  if (targetStage === 'completed') {
-    order.status = 'completed';
+  if (targetStage === "completed") {
+    order.status = "completed";
     await updateCompanyOrderStats(order.supplierCompanyId, false, true);
-  } else if (targetStage === 'terminated') {
-    order.status = 'terminated';
-    order.terminatedAt = new Date();
+  } else if (targetStage === "terminated") {
+    order.status = "terminated";
+    order.terminatedAt = new Date().toISOString();
     order.terminationReason = remarks;
   }
 
@@ -136,177 +159,233 @@ const advanceStage = async (orderId, targetStage, remarks = '', operator = 'syst
   return order;
 };
 
-const submitPrototype = async (orderId, prototypeData, operator = 'system') => {
-  const order = await CollaborationOrder.findById(orderId);
+const submitPrototype = async (orderId, prototypeData, operator = "system") => {
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
   if (!order) {
-    throw new Error('Order not found');
+    throw new Error("Order not found");
   }
 
-  if (order.currentStage !== 'prototyping') {
-    throw new Error('Order is not in prototyping stage');
+  if (order.currentStage !== "prototyping") {
+    throw new Error("Order is not in prototyping stage");
   }
 
-  const batchNumber = `PROT-${String(order.prototypeRecords.length + 1).padStart(3, '0')}`;
-  
-  order.prototypeRecords.push({
+  const batchNumber = `PROT-${String((order.prototypeRecords || []).length + 1).padStart(3, "0")}`;
+
+  (order.prototypeRecords ||= []).push({
     batchNumber,
     quantity: prototypeData.quantity,
     specifications: prototypeData.specifications || order.specifications,
-    testReport: prototypeData.testReport || '',
-    result: 'pending'
+    testReport: prototypeData.testReport || "",
+    result: "pending",
+    submittedAt: new Date().toISOString(),
   });
 
   await order.save();
   return order;
 };
 
-const reviewPrototype = async (orderId, batchNumber, result, reviewMessage, operator = 'system') => {
-  const order = await CollaborationOrder.findById(orderId);
+const reviewPrototype = async (
+  orderId,
+  batchNumber,
+  result,
+  reviewMessage,
+  operator = "system",
+) => {
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
   if (!order) {
-    throw new Error('Order not found');
+    throw new Error("Order not found");
   }
 
-  if (order.currentStage !== 'prototyping') {
-    throw new Error('Order is not in prototyping stage');
+  if (order.currentStage !== "prototyping") {
+    throw new Error("Order is not in prototyping stage");
   }
 
-  const prototype = order.prototypeRecords.find(p => p.batchNumber === batchNumber);
+  const prototype = (order.prototypeRecords || []).find(
+    (p) => p.batchNumber === batchNumber,
+  );
   if (!prototype) {
-    throw new Error('Prototype batch not found');
+    throw new Error("Prototype batch not found");
   }
 
   prototype.result = result;
   prototype.reviewMessage = reviewMessage;
-  prototype.reviewedAt = new Date();
+  prototype.reviewedAt = new Date().toISOString();
   prototype.reviewedBy = operator;
 
-  if (result === 'pass') {
-    await advanceStage(orderId, 'mass_production', 'Prototype passed, moving to mass production', operator);
-  } else if (result === 'fail') {
-    order.prototypeRetries += 1;
-    if (order.prototypeRetries >= order.maxPrototypeRetries) {
-      await advanceStage(orderId, 'terminated', `Prototype failed after ${order.maxPrototypeRetries} attempts`, operator);
+  if (result === "pass") {
+    await advanceStage(
+      oid,
+      "mass_production",
+      "Prototype passed, moving to mass production",
+      operator,
+    );
+    const updated = await CollaborationOrder.findById(oid);
+    return updated;
+  } else if (result === "fail") {
+    order.prototypeRetries = (order.prototypeRetries || 0) + 1;
+    if (order.prototypeRetries >= (order.maxPrototypeRetries || 3)) {
+      await advanceStage(
+        oid,
+        "terminated",
+        `Prototype failed after ${order.maxPrototypeRetries || 3} attempts`,
+        operator,
+      );
+      const updated = await CollaborationOrder.findById(oid);
+      return updated;
     }
-  } else if (result === 'retry') {
-    order.prototypeRetries += 1;
+  } else if (result === "retry") {
+    order.prototypeRetries = (order.prototypeRetries || 0) + 1;
   }
 
   await order.save();
   return order;
 };
 
-const submitDelivery = async (orderId, batchNumber, actualQuantity, inspectionReport, operator = 'system') => {
-  const order = await CollaborationOrder.findById(orderId);
+const submitDelivery = async (
+  orderId,
+  batchNumber,
+  actualQuantity,
+  inspectionReport,
+  operator = "system",
+) => {
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
   if (!order) {
-    throw new Error('Order not found');
+    throw new Error("Order not found");
   }
 
-  if (!['mass_production', 'delivery'].includes(order.currentStage)) {
-    throw new Error('Order is not in delivery stage');
+  if (!["mass_production", "delivery"].includes(order.currentStage)) {
+    throw new Error("Order is not in delivery stage");
   }
 
-  const batch = order.deliveryBatches.find(b => b.batchNumber === batchNumber);
+  const batch = (order.deliveryBatches || []).find(
+    (b) => b.batchNumber === batchNumber,
+  );
   if (!batch) {
-    throw new Error('Delivery batch not found');
+    throw new Error("Delivery batch not found");
   }
 
   batch.actualQuantity = actualQuantity;
-  batch.actualDeliveryDate = new Date();
-  batch.status = 'delivered';
-  batch.inspectionReport = inspectionReport || '';
+  batch.actualDeliveryDate = new Date().toISOString();
+  batch.status = "delivered";
+  batch.inspectionReport = inspectionReport || "";
 
-  order.totalDelivered += actualQuantity;
+  order.totalDelivered = (order.totalDelivered || 0) + actualQuantity;
 
-  if (order.currentStage === 'mass_production') {
-    await advanceStage(orderId, 'delivery', 'First delivery submitted', operator);
+  if (order.currentStage === "mass_production") {
+    await advanceStage(oid, "delivery", "First delivery submitted", operator);
+    const updated = await CollaborationOrder.findById(oid);
+    return updated;
   }
 
   await order.save();
   return order;
 };
 
-const acceptDelivery = async (orderId, batchNumber, acceptanceResult, remarks, operator = 'system') => {
-  const order = await CollaborationOrder.findById(orderId);
+const acceptDelivery = async (
+  orderId,
+  batchNumber,
+  acceptanceResult,
+  remarks,
+  operator = "system",
+) => {
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
   if (!order) {
-    throw new Error('Order not found');
+    throw new Error("Order not found");
   }
 
-  if (order.currentStage !== 'delivery') {
-    throw new Error('Order is not in delivery stage');
+  if (order.currentStage !== "delivery") {
+    throw new Error("Order is not in delivery stage");
   }
 
-  const batch = order.deliveryBatches.find(b => b.batchNumber === batchNumber);
+  const batch = (order.deliveryBatches || []).find(
+    (b) => b.batchNumber === batchNumber,
+  );
   if (!batch) {
-    throw new Error('Delivery batch not found');
+    throw new Error("Delivery batch not found");
   }
 
-  batch.status = acceptanceResult === 'accepted' ? 'accepted' : 'rejected';
+  batch.status = acceptanceResult === "accepted" ? "accepted" : "rejected";
   batch.acceptanceResult = acceptanceResult;
-  batch.acceptedAt = new Date();
-  batch.remarks = remarks || '';
+  batch.acceptedAt = new Date().toISOString();
+  batch.remarks = remarks || "";
 
-  if (acceptanceResult === 'accepted') {
-    order.totalAccepted += batch.actualQuantity;
+  if (acceptanceResult === "accepted") {
+    order.totalAccepted = (order.totalAccepted || 0) + batch.actualQuantity;
   }
 
-  const allBatchesProcessed = order.deliveryBatches.every(b => 
-    b.status === 'accepted' || b.status === 'rejected'
+  const allBatchesProcessed = (order.deliveryBatches || []).every(
+    (b) => b.status === "accepted" || b.status === "rejected",
   );
 
-  if (allBatchesProcessed && order.totalAccepted >= order.totalQuantity * 0.95) {
-    await advanceStage(orderId, 'completed', 'All deliveries accepted, order completed', operator);
+  if (
+    allBatchesProcessed &&
+    order.totalAccepted >= (order.totalQuantity || 0) * 0.95
+  ) {
+    await advanceStage(
+      oid,
+      "completed",
+      "All deliveries accepted, order completed",
+      operator,
+    );
+    const updated = await CollaborationOrder.findById(oid);
+    return updated;
   }
 
   await order.save();
   return order;
 };
 
-const terminateOrder = async (orderId, reason, operator = 'system') => {
-  return await advanceStage(orderId, 'terminated', reason, operator);
+const terminateOrder = async (orderId, reason, operator = "system") => {
+  return await advanceStage(orderId, "terminated", reason, operator);
 };
 
 const getOrderTimeline = async (orderId) => {
-  const order = await CollaborationOrder.findById(orderId);
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
   if (!order) {
-    throw new Error('Order not found');
+    throw new Error("Order not found");
   }
 
   const timeline = [];
 
   timeline.push({
-    type: 'order_created',
+    type: "order_created",
     timestamp: order.createdAt,
-    title: '订单创建',
-    description: `订单 ${order.orderNumber} 已创建`
+    title: "订单创建",
+    description: `订单 ${order.orderNumber} 已创建`,
   });
 
-  order.stageHistory.forEach(stage => {
+  (order.stageHistory || []).forEach((stage) => {
     timeline.push({
-      type: 'stage_change',
+      type: "stage_change",
       timestamp: stage.enteredAt,
       title: `进入${stage.stage}阶段`,
-      description: stage.remarks || '',
-      operator: stage.operator
+      description: stage.remarks || "",
+      operator: stage.operator,
     });
   });
 
-  order.prototypeRecords.forEach(prototype => {
+  (order.prototypeRecords || []).forEach((prototype) => {
     timeline.push({
-      type: 'prototype',
+      type: "prototype",
       timestamp: prototype.submittedAt,
       title: `打样提交 ${prototype.batchNumber}`,
       description: `数量: ${prototype.quantity}, 结果: ${prototype.result}`,
-      result: prototype.result
+      result: prototype.result,
     });
   });
 
-  order.deliveryBatches.forEach(batch => {
+  (order.deliveryBatches || []).forEach((batch) => {
     if (batch.actualDeliveryDate) {
       timeline.push({
-        type: 'delivery',
+        type: "delivery",
         timestamp: batch.actualDeliveryDate,
         title: `交付批次 ${batch.batchNumber}`,
-        description: `计划: ${batch.plannedQuantity}, 实际: ${batch.actualQuantity}, 状态: ${batch.status}`
+        description: `计划: ${batch.plannedQuantity}, 实际: ${batch.actualQuantity}, 状态: ${batch.status}`,
       });
     }
   });
@@ -325,5 +404,5 @@ module.exports = {
   submitDelivery,
   acceptDelivery,
   terminateOrder,
-  getOrderTimeline
+  getOrderTimeline,
 };

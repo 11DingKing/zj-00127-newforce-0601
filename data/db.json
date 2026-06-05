@@ -1,0 +1,1288 @@
+{
+  "Company": [
+    {
+      "name": "经开区芯创微电子有限公司",
+      "shortName": "芯创微",
+      "industry": "半导体",
+      "description": "专注于高端AI芯片和嵌入式处理器设计，拥有先进的SoC设计能力和完善的验证流程",
+      "contactPerson": "张伟",
+      "contactPhone": "13800138001",
+      "email": "zhangwei@xinchuang.com",
+      "address": "经开区创业大道88号集成电路产业园A座",
+      "capabilities": [
+        {
+          "type": "chip_design",
+          "description": "AI芯片、嵌入式处理器、SoC设计",
+          "capacity": 50,
+          "unit": "款/年"
+        }
+      ],
+      "totalOrdersReceived": 15,
+      "totalOrdersCompleted": 12,
+      "status": "active",
+      "_id": "company_xinchuangwei",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区晶芯硅片制造有限公司",
+      "shortName": "晶芯硅",
+      "industry": "半导体制造",
+      "description": "拥有12英寸晶圆生产线，提供成熟制程和先进制程的硅片制造服务",
+      "contactPerson": "李明",
+      "contactPhone": "13800138002",
+      "email": "liming@jingxin.com",
+      "address": "经开区智造路66号半导体制造园",
+      "capabilities": [
+        {
+          "type": "wafer_manufacturing",
+          "description": "12英寸晶圆、8英寸晶圆、特殊工艺",
+          "capacity": 100000,
+          "unit": "片/月"
+        }
+      ],
+      "totalOrdersReceived": 28,
+      "totalOrdersCompleted": 25,
+      "status": "active",
+      "_id": "company_jingxingui",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区华创特种材料有限公司",
+      "shortName": "华创材料",
+      "industry": "新材料",
+      "description": "专业生产半导体级特种材料，包括光刻胶、电子特气、高纯化学品等",
+      "contactPerson": "王芳",
+      "contactPhone": "13800138003",
+      "email": "wangfang@huachuang.com",
+      "address": "经开区新材料产业园B区",
+      "capabilities": [
+        {
+          "type": "special_materials",
+          "description": "光刻胶、电子特气、高纯化学品、封装材料",
+          "capacity": 5000,
+          "unit": "吨/年"
+        }
+      ],
+      "totalOrdersReceived": 42,
+      "totalOrdersCompleted": 38,
+      "status": "active",
+      "_id": "company_huachuang",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区封测科技有限公司",
+      "shortName": "封测科技",
+      "industry": "半导体封测",
+      "description": "提供高端芯片封装和测试服务，包括先进封装、SiP、3D堆叠等技术",
+      "contactPerson": "赵强",
+      "contactPhone": "13800138004",
+      "email": "zhaoqiang@fengce.com",
+      "address": "经开区封测产业园1号楼",
+      "capabilities": [
+        {
+          "type": "packaging_testing",
+          "description": "先进封装、SiP封装、3D堆叠、芯片测试",
+          "capacity": 20000000,
+          "unit": "颗/月"
+        }
+      ],
+      "totalOrdersReceived": 35,
+      "totalOrdersCompleted": 30,
+      "status": "active",
+      "_id": "company_fengce",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区智科装备制造有限公司",
+      "shortName": "智科装备",
+      "industry": "高端装备",
+      "description": "研发制造半导体生产设备，包括光刻机、刻蚀机、镀膜设备等",
+      "contactPerson": "刘洋",
+      "contactPhone": "13800138005",
+      "email": "liuyang@zhike.com",
+      "address": "经开区装备制造产业园",
+      "capabilities": [
+        {
+          "type": "equipment_manufacturing",
+          "description": "半导体设备、光刻机、刻蚀机、检测设备",
+          "capacity": 120,
+          "unit": "台/年"
+        }
+      ],
+      "totalOrdersReceived": 8,
+      "totalOrdersCompleted": 6,
+      "status": "active",
+      "_id": "company_zhike",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区联芯科技有限公司",
+      "shortName": "联芯科技",
+      "industry": "半导体",
+      "description": "面向物联网和汽车电子领域的芯片设计公司，专注于低功耗设计",
+      "contactPerson": "陈静",
+      "contactPhone": "13800138006",
+      "email": "chenjing@lianxin.com",
+      "address": "经开区创业大道88号集成电路产业园B座",
+      "capabilities": [
+        {
+          "type": "chip_design",
+          "description": "IoT芯片、汽车电子、低功耗MCU",
+          "capacity": 30,
+          "unit": "款/年"
+        }
+      ],
+      "totalOrdersReceived": 20,
+      "totalOrdersCompleted": 18,
+      "status": "active",
+      "_id": "company_lianxin",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区润晶半导体有限公司",
+      "shortName": "润晶半导",
+      "industry": "半导体制造",
+      "description": "专注于特色工艺晶圆制造，提供功率器件、模拟芯片的代工服务",
+      "contactPerson": "周涛",
+      "contactPhone": "13800138007",
+      "email": "zhoutao@runjing.com",
+      "address": "经开区智造路66号半导体制造园二期",
+      "capabilities": [
+        {
+          "type": "wafer_manufacturing",
+          "description": "8英寸特色工艺、功率器件、模拟芯片",
+          "capacity": 60000,
+          "unit": "片/月"
+        }
+      ],
+      "totalOrdersReceived": 18,
+      "totalOrdersCompleted": 16,
+      "status": "active",
+      "_id": "company_runjing",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区恒信电子材料有限公司",
+      "shortName": "恒信电子",
+      "industry": "新材料",
+      "description": "生产半导体封装用高端材料，包括键合丝、塑封料、基板材料等",
+      "contactPerson": "吴敏",
+      "contactPhone": "13800138008",
+      "email": "wumin@hengxin.com",
+      "address": "经开区新材料产业园C区",
+      "capabilities": [
+        {
+          "type": "special_materials",
+          "description": "键合丝、塑封料、基板材料、导热材料",
+          "capacity": 3000,
+          "unit": "吨/年"
+        }
+      ],
+      "totalOrdersReceived": 25,
+      "totalOrdersCompleted": 22,
+      "status": "active",
+      "_id": "company_hengxin",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区信达封测技术有限公司",
+      "shortName": "信达封测",
+      "industry": "半导体封测",
+      "description": "专注于存储芯片和逻辑芯片的封装测试服务，具备COB、COG等先进工艺",
+      "contactPerson": "孙磊",
+      "contactPhone": "13800138009",
+      "email": "sunlei@xinda.com",
+      "address": "经开区封测产业园2号楼",
+      "capabilities": [
+        {
+          "type": "packaging_testing",
+          "description": "存储芯片封测、逻辑芯片封测、COB/COG工艺",
+          "capacity": 15000000,
+          "unit": "颗/月"
+        }
+      ],
+      "totalOrdersReceived": 22,
+      "totalOrdersCompleted": 19,
+      "status": "active",
+      "_id": "company_xinda",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "经开区精工智能装备有限公司",
+      "shortName": "精工智能",
+      "industry": "高端装备",
+      "description": "专注于半导体封装设备和测试设备的研发制造，提供智能制造解决方案",
+      "contactPerson": "黄华",
+      "contactPhone": "13800138010",
+      "email": "huanghua@jinggong.com",
+      "address": "经开区装备制造产业园二期",
+      "capabilities": [
+        {
+          "type": "equipment_manufacturing",
+          "description": "封装设备、测试设备、AGV、智能制造系统",
+          "capacity": 200,
+          "unit": "台/年"
+        }
+      ],
+      "totalOrdersReceived": 12,
+      "totalOrdersCompleted": 10,
+      "status": "active",
+      "_id": "company_jinggong",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "name": "测试企业有限公司",
+      "shortName": "测试企",
+      "industry": "半导体",
+      "description": "测试",
+      "contactPerson": "测试人",
+      "contactPhone": "13900139000",
+      "email": "test@test.com",
+      "address": "测试地址",
+      "capabilities": [
+        {
+          "type": "chip_design",
+          "description": "测试芯片设计",
+          "capacity": 10,
+          "unit": "款/年"
+        }
+      ],
+      "_id": "36fc832464893d781298721d",
+      "createdAt": "2026-06-05T15:52:33.039Z",
+      "updatedAt": "2026-06-05T15:52:33.039Z",
+      "status": "active",
+      "totalOrdersReceived": 0,
+      "totalOrdersCompleted": 0,
+      "utilizationRate": 0
+    },
+    {
+      "name": "接口测试公司",
+      "shortName": "测公司",
+      "industry": "半导体",
+      "description": "测试",
+      "contactPerson": "测",
+      "contactPhone": "13800000000",
+      "email": "t@t.com",
+      "address": "测地址",
+      "capabilities": [
+        {
+          "type": "chip_design",
+          "description": "测试",
+          "capacity": 5,
+          "unit": "款/年"
+        }
+      ],
+      "_id": "1b688bf5eb75ae56507ced07",
+      "createdAt": "2026-06-05T16:01:52.216Z",
+      "updatedAt": "2026-06-05T16:01:52.216Z",
+      "status": "active",
+      "totalOrdersReceived": 0,
+      "totalOrdersCompleted": 0,
+      "utilizationRate": 0
+    },
+    {
+      "name": "接口测试公司1780675371380",
+      "shortName": "测公司",
+      "industry": "半导体",
+      "description": "测试",
+      "contactPerson": "测",
+      "contactPhone": "13800000000",
+      "email": "t@t.com",
+      "address": "测地址",
+      "capabilities": [
+        {
+          "type": "chip_design",
+          "description": "测试",
+          "capacity": 5,
+          "unit": "款/年"
+        }
+      ],
+      "_id": "1a73bd5e9a78e95932baf90b",
+      "createdAt": "2026-06-05T16:02:51.381Z",
+      "updatedAt": "2026-06-05T16:02:51.381Z",
+      "status": "active",
+      "totalOrdersReceived": 0,
+      "totalOrdersCompleted": 0,
+      "utilizationRate": 0
+    },
+    {
+      "name": "接口测试公司1780675402622",
+      "shortName": "测公司",
+      "industry": "半导体",
+      "description": "测试",
+      "contactPerson": "测",
+      "contactPhone": "13800000000",
+      "email": "t@t.com",
+      "address": "测地址",
+      "capabilities": [
+        {
+          "type": "chip_design",
+          "description": "测试",
+          "capacity": 5,
+          "unit": "款/年"
+        }
+      ],
+      "_id": "63213b20179ad4a10cbdb28",
+      "createdAt": "2026-06-05T16:03:22.623Z",
+      "updatedAt": "2026-06-05T16:03:22.623Z",
+      "status": "active",
+      "totalOrdersReceived": 0,
+      "totalOrdersCompleted": 0,
+      "utilizationRate": 0
+    }
+  ],
+  "Requirement": [
+    {
+      "companyId": "company_xinchuangwei",
+      "title": "AI推理芯片晶圆代工需求",
+      "description": "我司新一代AI推理芯片已完成设计，需要12英寸晶圆代工服务，采用14nm工艺",
+      "capabilityNeeded": "wafer_manufacturing",
+      "quantity": 50000,
+      "unit": "片",
+      "specifications": [
+        "12英寸晶圆",
+        "14nm工艺",
+        "良率>95%"
+      ],
+      "deliveryDate": "2026-09-03T00:00:00.000Z",
+      "budget": 50000000,
+      "priority": "urgent",
+      "tags": [
+        "AI芯片",
+        "14nm",
+        "12英寸"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_ai_wafer",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_lianxin",
+      "title": "IoT MCU芯片封测需求",
+      "description": "面向智能家居的低功耗MCU芯片，需要封装和测试服务",
+      "capabilityNeeded": "packaging_testing",
+      "quantity": 5000000,
+      "unit": "颗",
+      "specifications": [
+        "QFN48封装",
+        "低功耗测试",
+        "工业级温度"
+      ],
+      "deliveryDate": "2026-08-04T00:00:00.000Z",
+      "budget": 8000000,
+      "priority": "high",
+      "tags": [
+        "MCU",
+        "低功耗",
+        "QFN"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_iot_mcu",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_jingxingui",
+      "title": "12英寸晶圆生产线光刻胶采购",
+      "description": "新增12英寸生产线需要大量ArF光刻胶，要求纯度达到半导体级",
+      "capabilityNeeded": "special_materials",
+      "quantity": 200,
+      "unit": "吨",
+      "specifications": [
+        "ArF光刻胶",
+        "半导体级",
+        "金属杂质<1ppb"
+      ],
+      "deliveryDate": "2026-07-05T00:00:00.000Z",
+      "budget": 12000000,
+      "priority": "urgent",
+      "tags": [
+        "光刻胶",
+        "ArF",
+        "高纯度"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_photoresist",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_fengce",
+      "title": "先进封装设备采购需求",
+      "description": "扩产先进封装生产线，需要采购键合机、贴片机等设备",
+      "capabilityNeeded": "equipment_manufacturing",
+      "quantity": 15,
+      "unit": "台",
+      "specifications": [
+        "高精度键合机",
+        "高速贴片机",
+        "AOI检测设备"
+      ],
+      "deliveryDate": "2026-10-03T00:00:00.000Z",
+      "budget": 25000000,
+      "priority": "high",
+      "tags": [
+        "封装设备",
+        "键合机",
+        "贴片机"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_pkg_equipment",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_zhike",
+      "title": "刻蚀设备控制系统芯片设计",
+      "description": "新一代刻蚀设备需要定制化的运动控制芯片设计服务",
+      "capabilityNeeded": "chip_design",
+      "quantity": 3,
+      "unit": "款",
+      "specifications": [
+        "运动控制芯片",
+        "实时性",
+        "高可靠性"
+      ],
+      "deliveryDate": "2026-12-02T00:00:00.000Z",
+      "budget": 3000000,
+      "priority": "medium",
+      "tags": [
+        "运动控制",
+        "工业级",
+        "高可靠"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_etch_chip",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_runjing",
+      "title": "8英寸晶圆生产线特种气体需求",
+      "description": "特色工艺生产线需要持续供应电子特气，包括SiH4、PH3等",
+      "capabilityNeeded": "special_materials",
+      "quantity": 500,
+      "unit": "吨",
+      "specifications": [
+        "电子特气",
+        "6N纯度",
+        "稳定供应"
+      ],
+      "deliveryDate": "2026-07-20T00:00:00.000Z",
+      "budget": 8000000,
+      "priority": "high",
+      "tags": [
+        "电子特气",
+        "高纯度",
+        "稳定供应"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_special_gas",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_xinda",
+      "title": "存储芯片晶圆代工需求",
+      "description": "NAND Flash存储芯片需要8英寸晶圆代工服务",
+      "capabilityNeeded": "wafer_manufacturing",
+      "quantity": 30000,
+      "unit": "片",
+      "specifications": [
+        "8英寸晶圆",
+        "存储工艺",
+        "良率>90%"
+      ],
+      "deliveryDate": "2026-08-19T00:00:00.000Z",
+      "budget": 20000000,
+      "priority": "high",
+      "tags": [
+        "存储芯片",
+        "8英寸",
+        "NAND"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_nand_wafer",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_huachuang",
+      "title": "新材料研发测试芯片设计",
+      "description": "为验证新材料性能，需要设计多款测试芯片",
+      "capabilityNeeded": "chip_design",
+      "quantity": 5,
+      "unit": "款",
+      "specifications": [
+        "测试芯片",
+        "材料验证",
+        "多参数测试"
+      ],
+      "deliveryDate": "2026-09-03T00:00:00.000Z",
+      "budget": 1500000,
+      "priority": "medium",
+      "tags": [
+        "测试芯片",
+        "材料验证",
+        "研发"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_test_chip",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_jinggong",
+      "title": "AGV控制系统芯片封测",
+      "description": "AGV小车控制芯片需要QFP封装和功能测试",
+      "capabilityNeeded": "packaging_testing",
+      "quantity": 1000000,
+      "unit": "颗",
+      "specifications": [
+        "QFP144封装",
+        "工业级测试",
+        "宽温工作"
+      ],
+      "deliveryDate": "2026-07-25T00:00:00.000Z",
+      "budget": 3000000,
+      "priority": "medium",
+      "tags": [
+        "AGV",
+        "QFP",
+        "工业级"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_agv_pkg",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "companyId": "company_hengxin",
+      "title": "封装材料生产线检测设备",
+      "description": "新建封装材料生产线需要在线检测设备和质量控制系统",
+      "capabilityNeeded": "equipment_manufacturing",
+      "quantity": 8,
+      "unit": "台",
+      "specifications": [
+        "在线检测设备",
+        "X-Ray检测",
+        "厚度测量"
+      ],
+      "deliveryDate": "2026-09-13T00:00:00.000Z",
+      "budget": 6000000,
+      "priority": "medium",
+      "tags": [
+        "检测设备",
+        "X-Ray",
+        "在线测量"
+      ],
+      "status": "open",
+      "matchedOrders": [],
+      "_id": "req_inspection_equip",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    }
+  ],
+  "CollaborationOrder": [
+    {
+      "orderNumber": "CO-20260605-0001",
+      "requirementId": "req_ai_wafer",
+      "buyerCompanyId": "company_xinchuangwei",
+      "supplierCompanyId": "company_jingxingui",
+      "title": "AI推理芯片晶圆代工",
+      "description": "新一代AI推理芯片14nm工艺代工",
+      "capabilityType": "wafer_manufacturing",
+      "totalQuantity": 50000,
+      "unit": "片",
+      "totalPrice": 45000000,
+      "deliveryCycle": 90,
+      "currentStage": "mass_production",
+      "prototypeRequired": true,
+      "prototypeRetries": 1,
+      "maxPrototypeRetries": 3,
+      "prototypeRecords": [
+        {
+          "batchNumber": "PROT-001",
+          "submittedAt": "2026-04-26T00:00:00.000Z",
+          "quantity": 25,
+          "specifications": [
+            "12英寸晶圆",
+            "14nm工艺"
+          ],
+          "testReport": "第一轮良率85%，需优化工艺参数",
+          "result": "retry",
+          "reviewMessage": "良率偏低，调整离子注入参数后重打",
+          "reviewedAt": "2026-05-01T00:00:00.000Z",
+          "reviewedBy": "张伟"
+        },
+        {
+          "batchNumber": "PROT-002",
+          "submittedAt": "2026-05-11T00:00:00.000Z",
+          "quantity": 25,
+          "specifications": [
+            "12英寸晶圆",
+            "14nm工艺",
+            "优化注入参数"
+          ],
+          "testReport": "良率96.5%，性能达标",
+          "result": "pass",
+          "reviewMessage": "打样通过，可进入量产",
+          "reviewedAt": "2026-05-16T00:00:00.000Z",
+          "reviewedBy": "张伟"
+        }
+      ],
+      "deliveryBatches": [
+        {
+          "batchNumber": "BATCH-001",
+          "plannedQuantity": 10000,
+          "actualQuantity": 10000,
+          "plannedDeliveryDate": "2026-05-31T00:00:00.000Z",
+          "actualDeliveryDate": "2026-05-30T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "抽检合格，良率97.2%",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-06-02T00:00:00.000Z",
+          "remarks": "提前交付，质量优良"
+        },
+        {
+          "batchNumber": "BATCH-002",
+          "plannedQuantity": 10000,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-07T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-003",
+          "plannedQuantity": 10000,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-14T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-004",
+          "plannedQuantity": 10000,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-21T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-005",
+          "plannedQuantity": 10000,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-28T00:00:00.000Z",
+          "status": "pending"
+        }
+      ],
+      "totalDelivered": 10000,
+      "totalAccepted": 10000,
+      "status": "active",
+      "signedByBuyer": true,
+      "signedBySupplier": true,
+      "signedAt": "2026-04-21T00:00:00.000Z",
+      "specifications": [
+        "12英寸晶圆",
+        "14nm工艺",
+        "良率>95%"
+      ],
+      "stageHistory": [
+        {
+          "stage": "negotiation",
+          "enteredAt": "2026-04-16T00:00:00.000Z",
+          "exitedAt": "2026-04-20T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "prototyping",
+          "enteredAt": "2026-04-20T00:00:00.000Z",
+          "exitedAt": "2026-05-16T00:00:00.000Z",
+          "remarks": "两次打样后通过",
+          "operator": "system"
+        },
+        {
+          "stage": "mass_production",
+          "enteredAt": "2026-05-16T00:00:00.000Z",
+          "operator": "system"
+        }
+      ],
+      "_id": "order_ai_wafer",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "orderNumber": "CO-20260605-0002",
+      "requirementId": "req_iot_mcu",
+      "buyerCompanyId": "company_lianxin",
+      "supplierCompanyId": "company_fengce",
+      "title": "IoT MCU芯片封装测试",
+      "description": "智能家居用低功耗MCU芯片封装和测试",
+      "capabilityType": "packaging_testing",
+      "totalQuantity": 5000000,
+      "unit": "颗",
+      "totalPrice": 7500000,
+      "deliveryCycle": 60,
+      "currentStage": "prototyping",
+      "prototypeRequired": true,
+      "prototypeRetries": 0,
+      "maxPrototypeRetries": 3,
+      "prototypeRecords": [
+        {
+          "batchNumber": "PROT-001",
+          "submittedAt": "2026-06-02T00:00:00.000Z",
+          "quantity": 100,
+          "specifications": [
+            "QFN48封装",
+            "低功耗设计"
+          ],
+          "testReport": "样品已提交，等待测试",
+          "result": "pending"
+        }
+      ],
+      "deliveryBatches": [
+        {
+          "batchNumber": "BATCH-001",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-12T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-002",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-19T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-003",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-26T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-004",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-03T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-005",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-10T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-006",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-17T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-007",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-24T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-008",
+          "plannedQuantity": 555556,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-31T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-009",
+          "plannedQuantity": 555552,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-08-07T00:00:00.000Z",
+          "status": "pending"
+        }
+      ],
+      "totalDelivered": 0,
+      "totalAccepted": 0,
+      "status": "active",
+      "signedByBuyer": true,
+      "signedBySupplier": true,
+      "signedAt": "2026-05-21T00:00:00.000Z",
+      "specifications": [
+        "QFN48封装",
+        "低功耗测试",
+        "工业级温度"
+      ],
+      "stageHistory": [
+        {
+          "stage": "negotiation",
+          "enteredAt": "2026-05-18T00:00:00.000Z",
+          "exitedAt": "2026-05-21T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "prototyping",
+          "enteredAt": "2026-05-21T00:00:00.000Z",
+          "operator": "system"
+        }
+      ],
+      "_id": "order_iot_mcu",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "orderNumber": "CO-20260605-0003",
+      "requirementId": "req_photoresist",
+      "buyerCompanyId": "company_jingxingui",
+      "supplierCompanyId": "company_huachuang",
+      "title": "ArF光刻胶长期供应",
+      "description": "12英寸生产线ArF光刻胶批量采购",
+      "capabilityType": "special_materials",
+      "totalQuantity": 200,
+      "unit": "吨",
+      "totalPrice": 11500000,
+      "deliveryCycle": 30,
+      "currentStage": "delivery",
+      "prototypeRequired": false,
+      "deliveryBatches": [
+        {
+          "batchNumber": "BATCH-001",
+          "plannedQuantity": 50,
+          "actualQuantity": 50,
+          "plannedDeliveryDate": "2026-05-26T00:00:00.000Z",
+          "actualDeliveryDate": "2026-05-25T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "纯度检测合格，金属杂质<0.5ppb",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-05-28T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-002",
+          "plannedQuantity": 50,
+          "actualQuantity": 50,
+          "plannedDeliveryDate": "2026-06-02T00:00:00.000Z",
+          "actualDeliveryDate": "2026-06-02T00:00:00.000Z",
+          "status": "delivered",
+          "inspectionReport": "待检"
+        },
+        {
+          "batchNumber": "BATCH-003",
+          "plannedQuantity": 50,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-09T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-004",
+          "plannedQuantity": 50,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-16T00:00:00.000Z",
+          "status": "pending"
+        }
+      ],
+      "totalDelivered": 100,
+      "totalAccepted": 50,
+      "status": "active",
+      "signedByBuyer": true,
+      "signedBySupplier": true,
+      "signedAt": "2026-05-16T00:00:00.000Z",
+      "specifications": [
+        "ArF光刻胶",
+        "半导体级",
+        "金属杂质<1ppb"
+      ],
+      "stageHistory": [
+        {
+          "stage": "negotiation",
+          "enteredAt": "2026-05-11T00:00:00.000Z",
+          "exitedAt": "2026-05-16T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "mass_production",
+          "enteredAt": "2026-05-16T00:00:00.000Z",
+          "exitedAt": "2026-05-25T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "delivery",
+          "enteredAt": "2026-05-25T00:00:00.000Z",
+          "operator": "system"
+        }
+      ],
+      "_id": "order_photoresist",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "orderNumber": "CO-20260605-0004",
+      "requirementId": "req_nand_wafer",
+      "buyerCompanyId": "company_xinda",
+      "supplierCompanyId": "company_runjing",
+      "title": "NAND Flash晶圆代工",
+      "description": "8英寸NAND Flash存储芯片代工",
+      "capabilityType": "wafer_manufacturing",
+      "totalQuantity": 30000,
+      "unit": "片",
+      "totalPrice": 18000000,
+      "deliveryCycle": 75,
+      "currentStage": "negotiation",
+      "prototypeRequired": true,
+      "deliveryBatches": [
+        {
+          "batchNumber": "BATCH-001",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-12T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-002",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-19T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-003",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-06-26T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-004",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-03T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-005",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-10T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-006",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-17T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-007",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-24T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-008",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-07-31T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-009",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-08-07T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-010",
+          "plannedQuantity": 2728,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-08-14T00:00:00.000Z",
+          "status": "pending"
+        },
+        {
+          "batchNumber": "BATCH-011",
+          "plannedQuantity": 2720,
+          "actualQuantity": 0,
+          "plannedDeliveryDate": "2026-08-21T00:00:00.000Z",
+          "status": "pending"
+        }
+      ],
+      "totalDelivered": 0,
+      "totalAccepted": 0,
+      "status": "active",
+      "signedByBuyer": true,
+      "signedBySupplier": false,
+      "specifications": [
+        "8英寸晶圆",
+        "存储工艺",
+        "良率>90%"
+      ],
+      "stageHistory": [
+        {
+          "stage": "negotiation",
+          "enteredAt": "2026-06-02T00:00:00.000Z",
+          "operator": "system"
+        }
+      ],
+      "_id": "order_nand_wafer",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "orderNumber": "CO-20260605-0005",
+      "buyerCompanyId": "company_fengce",
+      "supplierCompanyId": "company_hengxin",
+      "title": "高端塑封料批量供应",
+      "description": "先进封装用高导热塑封料年度采购",
+      "capabilityType": "special_materials",
+      "totalQuantity": 800,
+      "unit": "吨",
+      "totalPrice": 24000000,
+      "deliveryCycle": 365,
+      "currentStage": "completed",
+      "prototypeRequired": false,
+      "deliveryBatches": [
+        {
+          "batchNumber": "BATCH-001",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-05-11T00:00:00.000Z",
+          "actualDeliveryDate": "2025-05-11T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-06-10T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-002",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-06-10T00:00:00.000Z",
+          "actualDeliveryDate": "2025-06-10T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-07-10T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-003",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-07-10T00:00:00.000Z",
+          "actualDeliveryDate": "2025-07-10T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-08-09T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-004",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-08-09T00:00:00.000Z",
+          "actualDeliveryDate": "2025-08-09T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-09-08T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-005",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-09-08T00:00:00.000Z",
+          "actualDeliveryDate": "2025-09-08T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-10-08T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-006",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-10-08T00:00:00.000Z",
+          "actualDeliveryDate": "2025-10-08T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-11-07T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-007",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-11-07T00:00:00.000Z",
+          "actualDeliveryDate": "2025-11-07T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2025-12-07T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-008",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2025-12-07T00:00:00.000Z",
+          "actualDeliveryDate": "2025-12-07T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-01-06T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-009",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2026-01-06T00:00:00.000Z",
+          "actualDeliveryDate": "2026-01-06T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-02-05T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-010",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2026-02-05T00:00:00.000Z",
+          "actualDeliveryDate": "2026-02-05T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-03-07T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-011",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2026-03-07T00:00:00.000Z",
+          "actualDeliveryDate": "2026-03-07T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-04-06T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-012",
+          "plannedQuantity": 62,
+          "actualQuantity": 62,
+          "plannedDeliveryDate": "2026-04-06T00:00:00.000Z",
+          "actualDeliveryDate": "2026-04-06T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-05-06T00:00:00.000Z"
+        },
+        {
+          "batchNumber": "BATCH-013",
+          "plannedQuantity": 56,
+          "actualQuantity": 56,
+          "plannedDeliveryDate": "2026-05-06T00:00:00.000Z",
+          "actualDeliveryDate": "2026-05-06T00:00:00.000Z",
+          "status": "accepted",
+          "inspectionReport": "质量合格",
+          "acceptanceResult": "accepted",
+          "acceptedAt": "2026-06-05T00:00:00.000Z"
+        }
+      ],
+      "totalDelivered": 800,
+      "totalAccepted": 800,
+      "status": "active",
+      "signedByBuyer": true,
+      "signedBySupplier": true,
+      "signedAt": "2025-05-01T00:00:00.000Z",
+      "specifications": [
+        "高导热塑封料",
+        "环氧模塑料",
+        "无卤环保"
+      ],
+      "stageHistory": [
+        {
+          "stage": "negotiation",
+          "enteredAt": "2025-04-21T00:00:00.000Z",
+          "exitedAt": "2025-05-01T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "mass_production",
+          "enteredAt": "2025-05-01T00:00:00.000Z",
+          "exitedAt": "2025-05-21T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "delivery",
+          "enteredAt": "2025-05-21T00:00:00.000Z",
+          "exitedAt": "2026-05-06T00:00:00.000Z",
+          "operator": "system"
+        },
+        {
+          "stage": "completed",
+          "enteredAt": "2026-05-06T00:00:00.000Z",
+          "remarks": "全年订单圆满完成",
+          "operator": "system"
+        }
+      ],
+      "_id": "order_plastic",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    }
+  ],
+  "CollaborationIntent": [
+    {
+      "requirementId": "req_pkg_equipment",
+      "fromCompanyId": "company_fengce",
+      "toCompanyId": "company_zhike",
+      "message": "我们需要采购先进封装生产线设备，希望能洽谈合作",
+      "proposedQuantity": 15,
+      "proposedUnit": "台",
+      "proposedDeliveryCycle": 120,
+      "proposedPrice": 24000000,
+      "capabilityType": "equipment_manufacturing",
+      "status": "pending",
+      "expiresAt": "2026-06-12T00:00:00.000Z",
+      "matchedScore": 92,
+      "_id": "intent_pkg_equip",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    },
+    {
+      "requirementId": "req_agv_pkg",
+      "fromCompanyId": "company_jinggong",
+      "toCompanyId": "company_xinda",
+      "message": "AGV控制芯片封测项目，期待合作",
+      "proposedQuantity": 1000000,
+      "proposedUnit": "颗",
+      "proposedDeliveryCycle": 50,
+      "proposedPrice": 2800000,
+      "capabilityType": "packaging_testing",
+      "status": "accepted",
+      "expiresAt": "2026-06-12T00:00:00.000Z",
+      "matchedScore": 88,
+      "responseMessage": "同意合作，将按进度交付",
+      "_id": "intent_agv_pkg",
+      "createdAt": "2026-06-05T00:00:00.000Z",
+      "updatedAt": "2026-06-05T00:00:00.000Z"
+    }
+  ]
+}

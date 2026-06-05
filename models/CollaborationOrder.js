@@ -1,184 +1,90 @@
-const mongoose = require('mongoose');
-const { ORDER_STAGES, PROTOTYPE_RESULT, DELIVERY_STATUS } = require('../config/constants');
+const { Schema, createModel } = require("../config/localDb");
+const {
+  ORDER_STAGES,
+  PROTOTYPE_RESULT,
+  DELIVERY_STATUS,
+} = require("../config/constants");
 
-const prototypeRecordSchema = new mongoose.Schema({
-  batchNumber: {
-    type: String,
-    required: true
-  },
-  submittedAt: {
-    type: Date,
-    default: Date.now
-  },
-  quantity: {
-    type: Number,
-    required: true
-  },
+const prototypeRecordSchema = {
+  batchNumber: { type: String, required: true },
+  submittedAt: { type: Date, default: Date.now },
+  quantity: { type: Number, required: true },
   specifications: [String],
   testReport: String,
-  result: {
-    type: String,
-    enum: PROTOTYPE_RESULT,
-    default: 'pending'
-  },
+  result: { type: String, default: "pending" },
   reviewMessage: String,
   reviewedAt: Date,
-  reviewedBy: String
-});
+  reviewedBy: String,
+};
 
-const deliveryBatchSchema = new mongoose.Schema({
-  batchNumber: {
-    type: String,
-    required: true
-  },
-  plannedQuantity: {
-    type: Number,
-    required: true
-  },
-  actualQuantity: {
-    type: Number,
-    default: 0
-  },
-  plannedDeliveryDate: {
-    type: Date,
-    required: true
-  },
+const deliveryBatchSchema = {
+  batchNumber: { type: String, required: true },
+  plannedQuantity: { type: Number, required: true },
+  actualQuantity: { type: Number, default: 0 },
+  plannedDeliveryDate: { type: Date, required: true },
   actualDeliveryDate: Date,
-  status: {
-    type: String,
-    enum: DELIVERY_STATUS,
-    default: 'pending'
-  },
+  status: { type: String, default: "pending" },
   inspectionReport: String,
   acceptanceResult: String,
   acceptedAt: Date,
-  remarks: String
-});
+  remarks: String,
+};
 
-const stageHistorySchema = new mongoose.Schema({
-  stage: {
-    type: String,
-    enum: ORDER_STAGES,
-    required: true
-  },
-  enteredAt: {
-    type: Date,
-    default: Date.now
-  },
+const stageHistorySchema = {
+  stage: { type: String, required: true },
+  enteredAt: { type: Date, default: Date.now },
   exitedAt: Date,
   remarks: String,
-  operator: String
-});
+  operator: String,
+};
 
-const collaborationOrderSchema = new mongoose.Schema({
-  orderNumber: {
-    type: String,
-    unique: true,
-    required: true
+const collaborationOrderSchema = new Schema(
+  {
+    orderNumber: { type: String, required: true },
+    requirementId: { type: String, required: true },
+    intentId: String,
+    buyerCompanyId: { type: String, required: true },
+    supplierCompanyId: { type: String, required: true },
+    title: { type: String, required: true },
+    description: String,
+    capabilityType: { type: String, required: true },
+    totalQuantity: { type: Number, required: true, min: 1 },
+    unit: { type: String, required: true },
+    totalPrice: { type: Number, min: 0 },
+    deliveryCycle: { type: Number, required: true },
+    prototypeRequired: { type: Boolean, default: true },
+    prototypeRecords: [prototypeRecordSchema],
+    prototypeRetries: { type: Number, default: 0 },
+    maxPrototypeRetries: { type: Number, default: 3 },
+    deliveryBatches: [deliveryBatchSchema],
+    totalDelivered: { type: Number, default: 0 },
+    totalAccepted: { type: Number, default: 0 },
+    currentStage: { type: String, default: "negotiation" },
+    stageHistory: [stageHistorySchema],
+    specifications: [String],
+    qualityStandards: [String],
+    status: { type: String, default: "active" },
+    terminationReason: String,
+    terminatedAt: Date,
+    signedByBuyer: Boolean,
+    signedBySupplier: Boolean,
+    signedAt: Date,
   },
-  requirementId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Requirement',
-    required: true
+  {
+    timestamps: true,
   },
-  intentId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'CollaborationIntent'
-  },
-  buyerCompanyId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Company',
-    required: true
-  },
-  supplierCompanyId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Company',
-    required: true
-  },
-  title: {
-    type: String,
-    required: true
-  },
-  description: String,
-  capabilityType: {
-    type: String,
-    required: true
-  },
-  totalQuantity: {
-    type: Number,
-    required: true,
-    min: 1
-  },
-  unit: {
-    type: String,
-    required: true
-  },
-  totalPrice: {
-    type: Number,
-    min: 0
-  },
-  deliveryCycle: {
-    type: Number,
-    required: true
-  },
-  prototypeRequired: {
-    type: Boolean,
-    default: true
-  },
-  prototypeRecords: [prototypeRecordSchema],
-  prototypeRetries: {
-    type: Number,
-    default: 0
-  },
-  maxPrototypeRetries: {
-    type: Number,
-    default: 3
-  },
-  deliveryBatches: [deliveryBatchSchema],
-  totalDelivered: {
-    type: Number,
-    default: 0
-  },
-  totalAccepted: {
-    type: Number,
-    default: 0
-  },
-  currentStage: {
-    type: String,
-    enum: ORDER_STAGES,
-    default: 'negotiation'
-  },
-  stageHistory: [stageHistorySchema],
-  specifications: [String],
-  qualityStandards: [String],
-  status: {
-    type: String,
-    enum: ['active', 'on_hold', 'completed', 'terminated'],
-    default: 'active'
-  },
-  terminationReason: String,
-  terminatedAt: Date,
-  signedByBuyer: Boolean,
-  signedBySupplier: Boolean,
-  signedAt: Date
-}, {
-  timestamps: true
-});
+);
 
-collaborationOrderSchema.pre('save', function(next) {
-  if (this.stageHistory.length === 0) {
-    this.stageHistory.push({
-      stage: this.currentStage,
-      operator: 'system'
-    });
+collaborationOrderSchema.pre("save", function (next) {
+  if (!this.stageHistory || this.stageHistory.length === 0) {
+    this.stageHistory = [
+      {
+        stage: this.currentStage || "negotiation",
+        operator: "system",
+      },
+    ];
   }
-  next();
+  next && next();
 });
 
-collaborationOrderSchema.index({ buyerCompanyId: 1, currentStage: 1 });
-collaborationOrderSchema.index({ supplierCompanyId: 1, currentStage: 1 });
-collaborationOrderSchema.index({ capabilityType: 1, currentStage: 1 });
-collaborationOrderSchema.index({ currentStage: 1, status: 1 });
-collaborationOrderSchema.index({ createdAt: -1 });
-
-module.exports = mongoose.model('CollaborationOrder', collaborationOrderSchema);
+module.exports = createModel("CollaborationOrder", collaborationOrderSchema);
