@@ -1,0 +1,22 @@
+{
+  "name": "industry-collaboration-platform",
+  "version": "1.0.0",
+  "description": "经开区产业生态协同服务平台 - 撮合企业间协作，管理从需求到交付的全流程",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": ["industry", "collaboration", "supply-chain", "ecosystem"],
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "joi": "^17.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
