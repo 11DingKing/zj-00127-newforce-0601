@@ -25,6 +25,8 @@ app.use("/api/requirements", require("./routes/requirements"));
 app.use("/api/intents", require("./routes/intents"));
 app.use("/api/orders", require("./routes/orders"));
 app.use("/api/analytics", require("./routes/analytics"));
+app.use("/api/credits", require("./routes/credits"));
+app.use("/api/risk", require("./routes/risk"));
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
@@ -46,6 +48,9 @@ app.listen(PORT, () => {
   ║  服务已启动: http://localhost:${PORT}                         ║
   ║  健康检查:   http://localhost:${PORT}/api/health              ║
   ║  API 文档:   详见 API_DOCUMENTATION.md                       ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║  信用模块:   /api/credits                                    ║
+  ║  风控模块:   /api/risk                                       ║
   ╚══════════════════════════════════════════════════════════════╝
   `);
 });

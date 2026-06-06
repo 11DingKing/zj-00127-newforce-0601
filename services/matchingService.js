@@ -1,6 +1,11 @@
 const Company = require("../models/Company");
 const Requirement = require("../models/Requirement");
 const { filterCompaniesByCapacity } = require("./capacityService");
+const { checkCanAcceptNewOrders } = require("./creditService");
+const {
+  CREDIT_LEVEL_NAMES,
+  RISK_STATUS_NAMES,
+} = require("../config/constants");
 
 const toStr = (v) => (v == null ? null : String(v));
 
@@ -12,30 +17,30 @@ const calculateMatchScore = (company, requirement) => {
   );
   if (!capability) return 0;
 
-  score += 40;
+  score += 30;
 
   if (capability.capacity >= requirement.quantity) {
-    score += 20;
+    score += 15;
   } else {
-    score += (capability.capacity / requirement.quantity) * 20;
+    score += (capability.capacity / requirement.quantity) * 15;
   }
 
   const deliveryDays =
     (new Date(requirement.deliveryDate) - new Date()) / (1000 * 60 * 60 * 24);
   if (deliveryDays > 30) {
-    score += 15;
-  } else if (deliveryDays > 14) {
     score += 10;
+  } else if (deliveryDays > 14) {
+    score += 7;
   } else if (deliveryDays > 7) {
-    score += 5;
+    score += 4;
   }
 
   if (company.totalOrdersCompleted > 10) {
-    score += 10;
+    score += 8;
   } else if (company.totalOrdersCompleted > 5) {
-    score += 7;
+    score += 5;
   } else if (company.totalOrdersCompleted > 0) {
-    score += 3;
+    score += 2;
   }
 
   const completionRate =
@@ -43,11 +48,24 @@ const calculateMatchScore = (company, requirement) => {
       ? (company.totalOrdersCompleted / company.totalOrdersReceived) * 100
       : 100;
   if (completionRate >= 95) {
-    score += 10;
-  } else if (completionRate >= 85) {
     score += 7;
+  } else if (completionRate >= 85) {
+    score += 5;
   } else if (completionRate >= 70) {
-    score += 4;
+    score += 3;
+  }
+
+  const creditScore = company.creditScore || 80;
+  if (creditScore >= 90) {
+    score += 20;
+  } else if (creditScore >= 80) {
+    score += 15;
+  } else if (creditScore >= 70) {
+    score += 10;
+  } else if (creditScore >= 60) {
+    score += 5;
+  } else {
+    score += 0;
   }
 
   if (requirement.tags && requirement.tags.length > 0) {
@@ -55,7 +73,7 @@ const calculateMatchScore = (company, requirement) => {
     const matchedTags = requirement.tags.filter((tag) =>
       companyTags.includes(tag.toLowerCase()),
     ).length;
-    score += (matchedTags / requirement.tags.length) * 5;
+    score += (matchedTags / requirement.tags.length) * 3;
   }
 
   return Math.min(Math.round(score), 100);
@@ -77,12 +95,20 @@ const findMatchingCompanies = async (requirementId, limit = 5) => {
     "capabilities.type": requirement.capabilityNeeded,
   });
 
-  const filtered = capableCompanies.filter(
+  let filtered = capableCompanies.filter(
     (c) => toStr(c._id) !== toStr(requirement.companyId),
   );
 
+  const eligibleByCredit = [];
+  for (const company of filtered) {
+    const check = await checkCanAcceptNewOrders(company._id);
+    if (check.canAccept) {
+      eligibleByCredit.push(company);
+    }
+  }
+
   const eligibleCompanies = await filterCompaniesByCapacity(
-    filtered,
+    eligibleByCredit,
     requirement.capabilityNeeded,
     requirement.quantity,
   );
@@ -102,6 +128,11 @@ const findMatchingRequirements = async (companyId, limit = 10) => {
   const company = await Company.findById(cid);
   if (!company) {
     throw new Error("Company not found");
+  }
+
+  const creditCheck = await checkCanAcceptNewOrders(cid);
+  if (!creditCheck.canAccept) {
+    throw new Error(`当前企业无法承接新订单：${creditCheck.reason}`);
   }
 
   const capabilityTypes = (company.capabilities || []).map((c) => c.type);
@@ -150,6 +181,8 @@ const getMatchRecommendations = async (requirementId) => {
   return matches.map((match) => {
     const caps = match.capabilities || [];
     const cap = caps.find((c) => c.type === match.capabilityType) || caps[0];
+    const creditLevelName = CREDIT_LEVEL_NAMES[match.creditLevel] || "一般";
+    const riskStatusName = RISK_STATUS_NAMES[match.riskStatus] || "正常";
     return {
       companyId: toStr(match._id),
       companyName: match.name,
@@ -159,7 +192,12 @@ const getMatchRecommendations = async (requirementId) => {
       capacityInfo: match.capacityInfo,
       contactPerson: match.contactPerson,
       contactPhone: match.contactPhone,
-      recommendedMessage: `匹配度 ${match.matchScore}%，${match.capacityInfo.availableCapacity} ${match.capacityInfo.unit} 产能可用`,
+      creditScore: match.creditScore,
+      creditLevel: match.creditLevel,
+      creditLevelName,
+      riskStatus: match.riskStatus,
+      riskStatusName,
+      recommendedMessage: `匹配度 ${match.matchScore}%，信用分${match.creditScore}(${creditLevelName})，${match.capacityInfo.availableCapacity} ${match.capacityInfo.unit} 产能可用`,
     };
   });
 };

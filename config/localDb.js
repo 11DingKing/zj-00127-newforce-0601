@@ -1,13 +1,16 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
-const DB_PATH = path.join(__dirname, '..', 'data', 'db.json');
+const DB_PATH = path.join(__dirname, "..", "data", "db.json");
 
 const DEFAULT_DATA = {
   Company: [],
   Requirement: [],
   CollaborationOrder: [],
-  CollaborationIntent: []
+  CollaborationIntent: [],
+  CollaborationEvaluation: [],
+  PerformanceAnomaly: [],
+  CompanyCredit: [],
 };
 
 let dbCache = null;
@@ -19,7 +22,7 @@ function loadDb() {
   if (dbCache) return dbCache;
   try {
     if (fs.existsSync(DB_PATH)) {
-      const raw = fs.readFileSync(DB_PATH, 'utf-8');
+      const raw = fs.readFileSync(DB_PATH, "utf-8");
       dbCache = JSON.parse(raw);
       for (const key of Object.keys(DEFAULT_DATA)) {
         if (!dbCache[key]) dbCache[key] = [];
@@ -29,7 +32,7 @@ function loadDb() {
       saveDbSync();
     }
   } catch (err) {
-    console.error('Failed to load DB:', err.message);
+    console.error("Failed to load DB:", err.message);
     dbCache = JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
   return dbCache;
@@ -38,7 +41,7 @@ function loadDb() {
 function saveDbSync() {
   const dir = path.dirname(DB_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(DB_PATH, JSON.stringify(dbCache, null, 2), 'utf-8');
+  fs.writeFileSync(DB_PATH, JSON.stringify(dbCache, null, 2), "utf-8");
 }
 
 function saveDb() {
@@ -47,13 +50,16 @@ function saveDb() {
     try {
       saveDbSync();
     } catch (err) {
-      console.error('Failed to save DB:', err.message);
+      console.error("Failed to save DB:", err.message);
     }
   }, 50);
 }
 
 function genId() {
-  return Math.random().toString(16).slice(2, 14) + Math.random().toString(16).slice(2, 14);
+  return (
+    Math.random().toString(16).slice(2, 14) +
+    Math.random().toString(16).slice(2, 14)
+  );
 }
 
 function deepClone(obj) {
@@ -63,30 +69,32 @@ function deepClone(obj) {
 function matchQuery(doc, query) {
   if (!query || Object.keys(query).length === 0) return true;
   for (const [key, val] of Object.entries(query)) {
-    if (key === '$or') {
-      if (!Array.isArray(val) || !val.some(sub => matchQuery(doc, sub))) return false;
+    if (key === "$or") {
+      if (!Array.isArray(val) || !val.some((sub) => matchQuery(doc, sub)))
+        return false;
       continue;
     }
-    if (key === '$and') {
-      if (!Array.isArray(val) || !val.every(sub => matchQuery(doc, sub))) return false;
+    if (key === "$and") {
+      if (!Array.isArray(val) || !val.every((sub) => matchQuery(doc, sub)))
+        return false;
       continue;
     }
-    if (key.includes('.')) {
-      const parts = key.split('.');
+    if (key.includes(".")) {
+      const parts = key.split(".");
       const walk = (obj, idx) => {
         if (idx >= parts.length) return obj === val;
         if (obj === undefined || obj === null) return false;
         const part = parts[idx];
         if (Array.isArray(obj)) {
-          const rest = parts.slice(idx).join('.');
-          return obj.some(item => {
-            if (typeof item === 'object' && item !== null) {
+          const rest = parts.slice(idx).join(".");
+          return obj.some((item) => {
+            if (typeof item === "object" && item !== null) {
               return matchQuery(item, { [rest]: val });
             }
             return item === val;
           });
         }
-        if (typeof obj === 'object' && obj !== null) {
+        if (typeof obj === "object" && obj !== null) {
           return walk(obj[part], idx + 1);
         }
         return false;
@@ -95,31 +103,35 @@ function matchQuery(doc, query) {
       continue;
     }
     const docVal = doc[key];
-    if (val && typeof val === 'object' && !Array.isArray(val)) {
-      if ('$in' in val) {
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+      if ("$in" in val) {
         const arr = Array.isArray(docVal) ? docVal : [docVal];
-        if (!arr.some(v => val.$in.includes(v))) return false;
-      } else if ('$ne' in val) {
+        if (!arr.some((v) => val.$in.includes(v))) return false;
+      } else if ("$ne" in val) {
         if (docVal === val.$ne) return false;
-      } else if ('$gte' in val) {
+      } else if ("$gte" in val) {
         if (!(docVal >= val.$gte)) return false;
-      } else if ('$lte' in val) {
+      } else if ("$lte" in val) {
         if (!(docVal <= val.$lte)) return false;
-      } else if ('$gt' in val) {
+      } else if ("$gt" in val) {
         if (!(docVal > val.$gt)) return false;
-      } else if ('$lt' in val) {
+      } else if ("$lt" in val) {
         if (!(docVal < val.$lt)) return false;
-      } else if ('$nin' in val) {
+      } else if ("$nin" in val) {
         if (val.$nin.includes(docVal)) return false;
-      } else if ('$exists' in val) {
+      } else if ("$exists" in val) {
         const exists = key in doc && doc[key] !== undefined;
         if (exists !== val.$exists) return false;
       } else if (val.$regex) {
-        const re = new RegExp(val.$regex, val.$options || '');
-        if (!re.test(String(docVal || ''))) return false;
+        const re = new RegExp(val.$regex, val.$options || "");
+        if (!re.test(String(docVal || ""))) return false;
       }
     } else if (Array.isArray(val)) {
-      if (!Array.isArray(docVal) || JSON.stringify(docVal) !== JSON.stringify(val)) return false;
+      if (
+        !Array.isArray(docVal) ||
+        JSON.stringify(docVal) !== JSON.stringify(val)
+      )
+        return false;
     } else {
       if (docVal !== val) return false;
     }
@@ -130,26 +142,27 @@ function matchQuery(doc, query) {
 function applyUpdates(doc, updates) {
   const result = deepClone(doc);
   for (const [op, fields] of Object.entries(updates)) {
-    if (op === '$set') {
+    if (op === "$set") {
       for (const [k, v] of Object.entries(fields)) result[k] = deepClone(v);
-    } else if (op === '$inc') {
-      for (const [k, v] of Object.entries(fields)) result[k] = (result[k] || 0) + v;
-    } else if (op === '$push') {
+    } else if (op === "$inc") {
+      for (const [k, v] of Object.entries(fields))
+        result[k] = (result[k] || 0) + v;
+    } else if (op === "$push") {
       for (const [k, v] of Object.entries(fields)) {
         if (!Array.isArray(result[k])) result[k] = [];
         result[k].push(deepClone(v));
       }
-    } else if (op === '$pull') {
+    } else if (op === "$pull") {
       for (const [k, v] of Object.entries(fields)) {
         if (Array.isArray(result[k])) {
-          result[k] = result[k].filter(item => !matchQuery(item, v));
+          result[k] = result[k].filter((item) => !matchQuery(item, v));
         }
       }
-    } else if (op === '$addToSet') {
+    } else if (op === "$addToSet") {
       for (const [k, v] of Object.entries(fields)) {
         if (!Array.isArray(result[k])) result[k] = [];
         const str = JSON.stringify(v);
-        if (!result[k].some(i => JSON.stringify(i) === str)) {
+        if (!result[k].some((i) => JSON.stringify(i) === str)) {
           result[k].push(deepClone(v));
         }
       }
@@ -162,14 +175,21 @@ function populateDocs(docs, pathField, select, level = 0) {
   if (level > 3) return docs;
   if (!pathField) return docs;
   const paths = Array.isArray(pathField) ? pathField : [pathField];
-  const result = Array.isArray(docs) ? docs.map(d => deepClone(d)) : deepClone(docs);
+  const result = Array.isArray(docs)
+    ? docs.map((d) => deepClone(d))
+    : deepClone(docs);
 
   const applySingle = (doc, p, sel) => {
     if (!p) return doc;
-    if (typeof p === 'object') {
+    if (typeof p === "object") {
       const sub = applySingle(doc, p.path, sel);
       if (p.populate && sub[p.path]) {
-        const populated = populateDocs(sub[p.path], p.populate.path, p.populate.select, level + 1);
+        const populated = populateDocs(
+          sub[p.path],
+          p.populate.path,
+          p.populate.select,
+          level + 1,
+        );
         sub[p.path] = populated;
       }
       return sub;
@@ -181,15 +201,15 @@ function populateDocs(docs, pathField, select, level = 0) {
     const refData = loadDb()[refModel.modelName];
     if (!refData) return doc;
     const findSync = (id) => {
-      const found = refData.find(d => String(d._id) === String(id));
+      const found = refData.find((d) => String(d._id) === String(id));
       return found ? wrapDoc(refModel.modelName, found) : null;
     };
     const found = Array.isArray(idVal)
-      ? idVal.map(id => findSync(id)).filter(Boolean)
+      ? idVal.map((id) => findSync(id)).filter(Boolean)
       : findSync(idVal);
     if (found && sel) {
       if (Array.isArray(found)) {
-        doc[p] = found.map(f => pickFields(f, sel));
+        doc[p] = found.map((f) => pickFields(f, sel));
       } else {
         doc[p] = pickFields(found, sel);
       }
@@ -201,7 +221,7 @@ function populateDocs(docs, pathField, select, level = 0) {
 
   const pickFields = (obj, sel) => {
     if (!sel) return obj;
-    if (typeof sel === 'string') sel = sel.split(/\s+/).filter(Boolean);
+    if (typeof sel === "string") sel = sel.split(/\s+/).filter(Boolean);
     const picked = { _id: obj._id };
     if (Array.isArray(sel)) {
       for (const f of sel) picked[f] = obj[f];
@@ -210,7 +230,7 @@ function populateDocs(docs, pathField, select, level = 0) {
   };
 
   if (Array.isArray(result)) {
-    return result.map(d => {
+    return result.map((d) => {
       let out = d;
       for (const p of paths) out = applySingle(out, p, select);
       return out;
@@ -224,14 +244,17 @@ function populateDocs(docs, pathField, select, level = 0) {
 
 function findRefModel(fieldName) {
   const mapping = {
-    companyId: 'Company',
-    fromCompanyId: 'Company',
-    toCompanyId: 'Company',
-    buyerCompanyId: 'Company',
-    supplierCompanyId: 'Company',
-    requirementId: 'Requirement',
-    intentId: 'CollaborationIntent',
-    matchedOrders: 'CollaborationOrder'
+    companyId: "Company",
+    fromCompanyId: "Company",
+    toCompanyId: "Company",
+    buyerCompanyId: "Company",
+    supplierCompanyId: "Company",
+    evaluatedCompanyId: "Company",
+    evaluatorCompanyId: "Company",
+    requirementId: "Requirement",
+    intentId: "CollaborationIntent",
+    orderId: "CollaborationOrder",
+    matchedOrders: "CollaborationOrder",
   };
   const name = mapping[fieldName];
   return name ? models[name] : null;
@@ -246,11 +269,11 @@ function wrapDoc(modelName, rawDoc) {
   doc._doc = rawDoc;
   doc.save = async function () {
     const all = loadDb()[modelName];
-    const idx = all.findIndex(d => String(d._id) === String(this._id));
+    const idx = all.findIndex((d) => String(d._id) === String(this._id));
     this.updatedAt = new Date().toISOString();
     const toSave = {};
     for (const k of Object.keys(this)) {
-      if (!k.startsWith('_') || k === '_id') toSave[k] = this[k];
+      if (!k.startsWith("_") || k === "_id") toSave[k] = this[k];
     }
     if (idx === -1) {
       if (!toSave.createdAt) toSave.createdAt = this.updatedAt;
@@ -264,14 +287,16 @@ function wrapDoc(modelName, rawDoc) {
   doc.toObject = function () {
     const out = {};
     for (const k of Object.keys(this)) {
-      if (!k.startsWith('_') || k === '_id') out[k] = this[k];
+      if (!k.startsWith("_") || k === "_id") out[k] = this[k];
     }
     if (schemas[modelName] && schemas[modelName].virtuals) {
-      for (const [vname, getter] of Object.entries(schemas[modelName].virtuals)) {
+      for (const [vname, getter] of Object.entries(
+        schemas[modelName].virtuals,
+      )) {
         Object.defineProperty(out, vname, {
           get: getter.bind(this),
           enumerable: true,
-          configurable: true
+          configurable: true,
         });
       }
     }
@@ -283,7 +308,7 @@ function wrapDoc(modelName, rawDoc) {
       Object.defineProperty(doc, vname, {
         get: getter.bind(doc),
         enumerable: true,
-        configurable: true
+        configurable: true,
       });
     }
   }
@@ -297,8 +322,8 @@ function createModel(name, schema) {
 
   const find = (query = {}, projection) => {
     const all = collection();
-    let filtered = all.filter(doc => matchQuery(doc, query));
-    let result = filtered.map(d => wrapDoc(name, d));
+    let filtered = all.filter((doc) => matchQuery(doc, query));
+    let result = filtered.map((d) => wrapDoc(name, d));
     const chain = {
       populate(path, select) {
         result = populateDocs(result, path, select);
@@ -317,7 +342,8 @@ function createModel(name, schema) {
           const entries = Object.entries(sortObj);
           result.sort((a, b) => {
             for (const [k, dir] of entries) {
-              const av = a[k], bv = b[k];
+              const av = a[k],
+                bv = b[k];
               if (av === bv) continue;
               if (av === undefined) return 1;
               if (bv === undefined) return -1;
@@ -337,7 +363,12 @@ function createModel(name, schema) {
       [Symbol.asyncIterator]() {
         let i = 0;
         return {
-          next: () => Promise.resolve(i < result.length ? { value: result[i++], done: false } : { done: true })
+          next: () =>
+            Promise.resolve(
+              i < result.length
+                ? { value: result[i++], done: false }
+                : { done: true },
+            ),
         };
       },
       exec() {
@@ -345,7 +376,7 @@ function createModel(name, schema) {
       },
       lean() {
         return chain;
-      }
+      },
     };
     chain.__proto__ = Promise.prototype;
     return chain;
@@ -353,23 +384,23 @@ function createModel(name, schema) {
 
   const findOne = async (query = {}) => {
     const all = collection();
-    const doc = all.find(d => matchQuery(d, query));
+    const doc = all.find((d) => matchQuery(d, query));
     return doc ? wrapDoc(name, doc) : null;
   };
 
   const findById = async (id) => {
     const all = collection();
-    const doc = all.find(d => String(d._id) === String(id));
+    const doc = all.find((d) => String(d._id) === String(id));
     return doc ? wrapDoc(name, doc) : null;
   };
 
   const findByIdAndUpdate = async (id, updateData, options = {}) => {
     const all = collection();
-    const idx = all.findIndex(d => String(d._id) === String(id));
+    const idx = all.findIndex((d) => String(d._id) === String(id));
     if (idx === -1) return null;
 
     let updated;
-    if (updateData && Object.keys(updateData).some(k => k.startsWith('$'))) {
+    if (updateData && Object.keys(updateData).some((k) => k.startsWith("$"))) {
       updated = applyUpdates(all[idx], updateData);
     } else {
       updated = { ...all[idx], ...deepClone(updateData) };
@@ -382,10 +413,10 @@ function createModel(name, schema) {
 
   const findOneAndUpdate = async (query, updateData, options = {}) => {
     const all = collection();
-    const idx = all.findIndex(d => matchQuery(d, query));
+    const idx = all.findIndex((d) => matchQuery(d, query));
     if (idx === -1) return null;
     let updated;
-    if (updateData && Object.keys(updateData).some(k => k.startsWith('$'))) {
+    if (updateData && Object.keys(updateData).some((k) => k.startsWith("$"))) {
       updated = applyUpdates(all[idx], updateData);
     } else {
       updated = { ...all[idx], ...deepClone(updateData) };
@@ -397,53 +428,55 @@ function createModel(name, schema) {
   };
 
   const countDocuments = async (query = {}) => {
-    return collection().filter(d => matchQuery(d, query)).length;
+    return collection().filter((d) => matchQuery(d, query)).length;
   };
 
   const insertMany = async (docs) => {
     const all = collection();
     const now = new Date().toISOString();
-    const created = docs.map(d => {
+    const created = docs.map((d) => {
       const doc = deepClone(d);
       if (!doc._id) doc._id = genId();
       if (!doc.createdAt) doc.createdAt = now;
       if (!doc.updatedAt) doc.updatedAt = now;
       if (schemas[name] && schemas[name].defaults) {
         for (const [k, v] of Object.entries(schemas[name].defaults)) {
-          if (doc[k] === undefined) doc[k] = typeof v === 'function' ? v() : deepClone(v);
+          if (doc[k] === undefined)
+            doc[k] = typeof v === "function" ? v() : deepClone(v);
         }
       }
       all.push(doc);
       return doc;
     });
     saveDb();
-    return created.map(d => wrapDoc(name, d));
+    return created.map((d) => wrapDoc(name, d));
   };
 
   const deleteMany = async (query = {}) => {
     const all = collection();
     const before = all.length;
-    loadDb()[name] = all.filter(d => !matchQuery(d, query));
+    loadDb()[name] = all.filter((d) => !matchQuery(d, query));
     saveDb();
     return { deletedCount: before - loadDb()[name].length };
   };
 
   const aggregate = async (pipeline) => {
-    let data = collection().map(d => deepClone(d));
+    let data = collection().map((d) => deepClone(d));
     for (const stage of pipeline) {
       if (stage.$match) {
-        data = data.filter(d => matchQuery(d, stage.$match));
+        data = data.filter((d) => matchQuery(d, stage.$match));
       } else if (stage.$group) {
         const groups = new Map();
         const getId = (d, idExpr) => {
-          if (idExpr === null || idExpr === undefined) return '__all__';
-          if (typeof idExpr === 'string' && idExpr.startsWith('$')) {
+          if (idExpr === null || idExpr === undefined) return "__all__";
+          if (typeof idExpr === "string" && idExpr.startsWith("$")) {
             return d[idExpr.slice(1)];
           }
-          if (typeof idExpr === 'object') {
+          if (typeof idExpr === "object") {
             const key = {};
             for (const [k, v] of Object.entries(idExpr)) {
-              key[k] = typeof v === 'string' && v.startsWith('$') ? d[v.slice(1)] : v;
+              key[k] =
+                typeof v === "string" && v.startsWith("$") ? d[v.slice(1)] : v;
             }
             return JSON.stringify(key);
           }
@@ -451,28 +484,43 @@ function createModel(name, schema) {
         };
         for (const d of data) {
           const gid = getId(d, stage.$group._id);
-          if (!groups.has(gid)) groups.set(gid, { _id: stage.$group._id ? (typeof stage.$group._id === 'object' ? {} : gid) : null, __raw: d });
+          if (!groups.has(gid))
+            groups.set(gid, {
+              _id: stage.$group._id
+                ? typeof stage.$group._id === "object"
+                  ? {}
+                  : gid
+                : null,
+              __raw: d,
+            });
           const g = groups.get(gid);
           for (const [field, expr] of Object.entries(stage.$group)) {
-            if (field === '_id') {
-              if (typeof expr === 'object') {
+            if (field === "_id") {
+              if (typeof expr === "object") {
                 for (const [k, v] of Object.entries(expr)) {
-                  g._id[k] = typeof v === 'string' && v.startsWith('$') ? d[v.slice(1)] : v;
+                  g._id[k] =
+                    typeof v === "string" && v.startsWith("$")
+                      ? d[v.slice(1)]
+                      : v;
                 }
               }
               continue;
             }
             if (expr.$sum) {
-              if (typeof expr.$sum === 'number') {
+              if (typeof expr.$sum === "number") {
                 g[field] = (g[field] || 0) + expr.$sum;
-              } else if (typeof expr.$sum === 'string' && expr.$sum.startsWith('$')) {
+              } else if (
+                typeof expr.$sum === "string" &&
+                expr.$sum.startsWith("$")
+              ) {
                 const val = d[expr.$sum.slice(1)];
-                g[field] = (g[field] || 0) + (typeof val === 'number' ? val : 0);
+                g[field] =
+                  (g[field] || 0) + (typeof val === "number" ? val : 0);
               }
             } else if (expr.$avg) {
-              if (typeof expr.$avg === 'string' && expr.$avg.startsWith('$')) {
+              if (typeof expr.$avg === "string" && expr.$avg.startsWith("$")) {
                 const val = d[expr.$avg.slice(1)];
-                if (typeof val === 'number') {
+                if (typeof val === "number") {
                   g.__sum = (g.__sum || 0) + val;
                   g.__count = (g.__count || 0) + 1;
                   g[field] = g.__sum / g.__count;
@@ -480,31 +528,40 @@ function createModel(name, schema) {
               }
             } else if (expr.$first) {
               if (g[field] === undefined) {
-                g[field] = typeof expr.$first === 'string' && expr.$first.startsWith('$') ? d[expr.$first.slice(1)] : expr.$first;
+                g[field] =
+                  typeof expr.$first === "string" && expr.$first.startsWith("$")
+                    ? d[expr.$first.slice(1)]
+                    : expr.$first;
               }
             } else if (expr.$last) {
-              g[field] = typeof expr.$last === 'string' && expr.$last.startsWith('$') ? d[expr.$last.slice(1)] : expr.$last;
+              g[field] =
+                typeof expr.$last === "string" && expr.$last.startsWith("$")
+                  ? d[expr.$last.slice(1)]
+                  : expr.$last;
             } else if (expr.$push) {
               if (!g[field]) g[field] = [];
-              const v = typeof expr.$push === 'string' && expr.$push.startsWith('$') ? d[expr.$push.slice(1)] : expr.$push;
+              const v =
+                typeof expr.$push === "string" && expr.$push.startsWith("$")
+                  ? d[expr.$push.slice(1)]
+                  : expr.$push;
               g[field].push(v);
             } else if (expr.$max) {
-              if (typeof expr.$max === 'string' && expr.$max.startsWith('$')) {
+              if (typeof expr.$max === "string" && expr.$max.startsWith("$")) {
                 const val = d[expr.$max.slice(1)];
                 if (g[field] === undefined || val > g[field]) g[field] = val;
               }
             } else if (expr.$min) {
-              if (typeof expr.$min === 'string' && expr.$min.startsWith('$')) {
+              if (typeof expr.$min === "string" && expr.$min.startsWith("$")) {
                 const val = d[expr.$min.slice(1)];
                 if (g[field] === undefined || val < g[field]) g[field] = val;
               }
             }
           }
         }
-        data = Array.from(groups.values()).map(g => {
+        data = Array.from(groups.values()).map((g) => {
           const clean = {};
           for (const [k, v] of Object.entries(g)) {
-            if (!k.startsWith('__')) clean[k] = v;
+            if (!k.startsWith("__")) clean[k] = v;
           }
           return clean;
         });
@@ -512,11 +569,15 @@ function createModel(name, schema) {
         const entries = Object.entries(stage.$sort);
         data.sort((a, b) => {
           for (const [k, dir] of entries) {
-            let av = a[k], bv = b[k];
-            if (k.includes('.')) {
-              const parts = k.split('.');
-              av = a, bv = b;
-              for (const p of parts) { av = av ? av[p] : undefined; bv = bv ? bv[p] : undefined; }
+            let av = a[k],
+              bv = b[k];
+            if (k.includes(".")) {
+              const parts = k.split(".");
+              ((av = a), (bv = b));
+              for (const p of parts) {
+                av = av ? av[p] : undefined;
+                bv = bv ? bv[p] : undefined;
+              }
             }
             if (av === bv) continue;
             if (av === undefined) return 1;
@@ -527,7 +588,7 @@ function createModel(name, schema) {
         });
       } else if (stage.$unwind) {
         const path = stage.$unwind.path || stage.$unwind;
-        const field = path.replace(/^\$/, '');
+        const field = path.replace(/^\$/, "");
         const unwound = [];
         for (const d of data) {
           const arr = d[field];
@@ -539,28 +600,34 @@ function createModel(name, schema) {
         }
         data = unwound;
       } else if (stage.$project) {
-        data = data.map(d => {
+        data = data.map((d) => {
           const out = {};
           for (const [k, v] of Object.entries(stage.$project)) {
             if (v === 1 || v === true) {
-              if (k === '_id' || d[k] !== undefined) out[k] = d[k];
+              if (k === "_id" || d[k] !== undefined) out[k] = d[k];
             } else if (v === 0 || v === false) {
               continue;
-            } else if (typeof v === 'string' && v.startsWith('$')) {
+            } else if (typeof v === "string" && v.startsWith("$")) {
               out[k] = d[v.slice(1)];
-            } else if (typeof v === 'object' && v.$year) {
+            } else if (typeof v === "object" && v.$year) {
               const dt = new Date(d[v.$year.slice(1)]);
               out[k] = dt.getFullYear();
-            } else if (typeof v === 'object' && v.$month) {
+            } else if (typeof v === "object" && v.$month) {
               const dt = new Date(d[v.$month.slice(1)]);
               out[k] = dt.getMonth() + 1;
-            } else if (typeof v === 'object' && v.$cond) {
+            } else if (typeof v === "object" && v.$cond) {
               const { if: cond, then: thenVal, else: elseVal } = v.$cond;
               let condResult = false;
               if (cond && cond.$eq) {
                 const [a, b] = cond.$eq;
-                const av = typeof a === 'string' && a.startsWith('$') ? d[a.slice(1)] : a;
-                const bv = typeof b === 'string' && b.startsWith('$') ? d[b.slice(1)] : b;
+                const av =
+                  typeof a === "string" && a.startsWith("$")
+                    ? d[a.slice(1)]
+                    : a;
+                const bv =
+                  typeof b === "string" && b.startsWith("$")
+                    ? d[b.slice(1)]
+                    : b;
                 condResult = av === bv;
               }
               out[k] = condResult ? thenVal : elseVal;
@@ -578,8 +645,10 @@ function createModel(name, schema) {
         const fromModel = models[from];
         if (fromModel) {
           const fromDocs = await fromModel.find({});
-          data = data.map(d => {
-            const matches = fromDocs.filter(f => String(f[foreignField]) === String(d[localField]));
+          data = data.map((d) => {
+            const matches = fromDocs.filter(
+              (f) => String(f[foreignField]) === String(d[localField]),
+            );
             return { ...d, [as]: matches };
           });
         }
@@ -596,7 +665,8 @@ function createModel(name, schema) {
     if (!doc.updatedAt) doc.updatedAt = now;
     if (schemas[name] && schemas[name].defaults) {
       for (const [k, v] of Object.entries(schemas[name].defaults)) {
-        if (doc[k] === undefined) doc[k] = typeof v === 'function' ? v() : deepClone(v);
+        if (doc[k] === undefined)
+          doc[k] = typeof v === "function" ? v() : deepClone(v);
       }
     }
     if (schemas[name] && schemas[name].pres && schemas[name].pres.save) {
@@ -614,9 +684,9 @@ function createModel(name, schema) {
   modelConstructor.insertMany = insertMany;
   modelConstructor.deleteMany = deleteMany;
   modelConstructor.aggregate = aggregate;
-  modelConstructor.Schema = class { };
+  modelConstructor.Schema = class {};
   modelConstructor.model = createModel;
-  modelConstructor.Types = { ObjectId: { toString: () => '' } };
+  modelConstructor.Types = { ObjectId: { toString: () => "" } };
 
   models[name] = modelConstructor;
   modelConstructor.modelName = name;
@@ -625,7 +695,7 @@ function createModel(name, schema) {
 
 function connectDB() {
   loadDb();
-  console.log('Local JSON Database connected (data/db.json)');
+  console.log("Local JSON Database connected (data/db.json)");
   return Promise.resolve();
 }
 
@@ -643,7 +713,7 @@ module.exports = {
       virtuals: {},
       defaults: {},
       pres: {},
-      index: () => { }
+      index: () => {},
     };
     for (const [k, v] of Object.entries(definition)) {
       if (v && v.default !== undefined) schema.defaults[k] = v.default;
@@ -654,7 +724,9 @@ module.exports = {
     }
     schema.virtual = function (name) {
       return {
-        get: function (fn) { schema.virtuals[name] = fn; }
+        get: function (fn) {
+          schema.virtuals[name] = fn;
+        },
       };
     };
     schema.pre = function (hook, fn) {
@@ -665,8 +737,8 @@ module.exports = {
   },
   Types: {
     ObjectId: {
-      ref: () => { },
-      toString: () => ''
-    }
-  }
+      ref: () => {},
+      toString: () => "",
+    },
+  },
 };

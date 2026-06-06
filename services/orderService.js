@@ -5,6 +5,8 @@ const {
   updateCompanyOrderStats,
 } = require("./capacityService");
 const { ORDER_STAGES } = require("../config/constants");
+const { detectAndRecordAnomalies } = require("./riskService");
+const { checkCanAcceptNewOrders } = require("./creditService");
 
 const toStr = (v) => (v == null ? null : String(v));
 
@@ -24,6 +26,11 @@ const createOrderFromIntent = async (
   requirement,
   operator = "system",
 ) => {
+  const creditCheck = await checkCanAcceptNewOrders(intent.toCompanyId);
+  if (!creditCheck.canAccept) {
+    throw new Error(`供应商无法承接新订单：${creditCheck.reason}`);
+  }
+
   const capacityCheck = await checkCapacityBeforeOrder(
     intent.toCompanyId,
     intent.capabilityType,
@@ -58,6 +65,10 @@ const createOrderFromIntent = async (
     deliveryBatches,
     specifications: requirement.specifications,
     currentStage: "negotiation",
+    evaluationStatus: {
+      buyerEvaluated: false,
+      supplierEvaluated: false,
+    },
     stageHistory: [
       {
         stage: "negotiation",
@@ -148,11 +159,20 @@ const advanceStage = async (
 
   if (targetStage === "completed") {
     order.status = "completed";
+    order.completedAt = new Date().toISOString();
+    order.evaluationStatus = {
+      buyerEvaluated: false,
+      supplierEvaluated: false,
+    };
     await updateCompanyOrderStats(order.supplierCompanyId, false, true);
   } else if (targetStage === "terminated") {
     order.status = "terminated";
     order.terminatedAt = new Date().toISOString();
     order.terminationReason = remarks;
+    await detectAndRecordAnomalies(oid, {
+      event: "order_terminated",
+      reason: remarks,
+    });
   }
 
   await order.save();
@@ -226,6 +246,10 @@ const reviewPrototype = async (
   } else if (result === "fail") {
     order.prototypeRetries = (order.prototypeRetries || 0) + 1;
     if (order.prototypeRetries >= (order.maxPrototypeRetries || 3)) {
+      await detectAndRecordAnomalies(oid, {
+        event: "prototype_fail",
+        batchNumber,
+      });
       await advanceStage(
         oid,
         "terminated",
@@ -234,6 +258,11 @@ const reviewPrototype = async (
       );
       const updated = await CollaborationOrder.findById(oid);
       return updated;
+    } else {
+      await detectAndRecordAnomalies(oid, {
+        event: "prototype_fail",
+        batchNumber,
+      });
     }
   } else if (result === "retry") {
     order.prototypeRetries = (order.prototypeRetries || 0) + 1;
@@ -271,6 +300,16 @@ const submitDelivery = async (
   batch.actualDeliveryDate = new Date().toISOString();
   batch.status = "delivered";
   batch.inspectionReport = inspectionReport || "";
+
+  if (
+    batch.plannedDeliveryDate &&
+    new Date(batch.actualDeliveryDate) > new Date(batch.plannedDeliveryDate)
+  ) {
+    await detectAndRecordAnomalies(oid, {
+      event: "delivery_overdue",
+      batchNumber,
+    });
+  }
 
   order.totalDelivered = (order.totalDelivered || 0) + actualQuantity;
 
@@ -315,6 +354,11 @@ const acceptDelivery = async (
 
   if (acceptanceResult === "accepted") {
     order.totalAccepted = (order.totalAccepted || 0) + batch.actualQuantity;
+  } else {
+    await detectAndRecordAnomalies(oid, {
+      event: "delivery_rejected",
+      batchNumber,
+    });
   }
 
   const allBatchesProcessed = (order.deliveryBatches || []).every(
@@ -341,6 +385,36 @@ const acceptDelivery = async (
 
 const terminateOrder = async (orderId, reason, operator = "system") => {
   return await advanceStage(orderId, "terminated", reason, operator);
+};
+
+const getOrderEvaluationStatus = async (orderId) => {
+  const oid = toStr(orderId);
+  const order = await CollaborationOrder.findById(oid);
+  if (!order) {
+    throw new Error("Order not found");
+  }
+
+  const CollaborationEvaluation = require("../models/CollaborationEvaluation");
+  const buyerEval = await CollaborationEvaluation.findOne({
+    orderId: oid,
+    evaluatorCompanyId: order.buyerCompanyId,
+  });
+  const supplierEval = await CollaborationEvaluation.findOne({
+    orderId: oid,
+    evaluatorCompanyId: order.supplierCompanyId,
+  });
+
+  return {
+    orderId: oid,
+    orderCompleted: order.currentStage === "completed",
+    buyerEvaluated: !!buyerEval,
+    supplierEvaluated: !!supplierEval,
+    allEvaluated: !!buyerEval && !!supplierEval,
+    buyerEvaluationId: buyerEval ? toStr(buyerEval._id) : null,
+    supplierEvaluationId: supplierEval ? toStr(supplierEval._id) : null,
+    canBuyerEvaluate: order.currentStage === "completed" && !buyerEval,
+    canSupplierEvaluate: order.currentStage === "completed" && !supplierEval,
+  };
 };
 
 const getOrderTimeline = async (orderId) => {
@@ -405,4 +479,5 @@ module.exports = {
   acceptDelivery,
   terminateOrder,
   getOrderTimeline,
+  getOrderEvaluationStatus,
 };

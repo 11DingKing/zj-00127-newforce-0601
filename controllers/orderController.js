@@ -7,6 +7,7 @@ const {
   acceptDelivery,
   terminateOrder,
   getOrderTimeline,
+  getOrderEvaluationStatus,
 } = require("../services/orderService");
 
 const getAllOrders = async (req, res) => {
@@ -32,7 +33,7 @@ const getAllOrders = async (req, res) => {
       .populate("buyerCompanyId", "name shortName contactPerson contactPhone")
       .populate(
         "supplierCompanyId",
-        "name shortName contactPerson contactPhone",
+        "name shortName contactPerson contactPhone creditScore creditLevel riskStatus",
       )
       .populate("requirementId", "title capabilityNeeded")
       .skip((page - 1) * limit)
@@ -62,11 +63,11 @@ const getOrderById = async (req, res) => {
     const order = await CollaborationOrder.findById(req.params.id)
       .populate(
         "buyerCompanyId",
-        "name shortName contactPerson contactPhone email",
+        "name shortName contactPerson contactPhone email creditScore creditLevel riskStatus",
       )
       .populate(
         "supplierCompanyId",
-        "name shortName contactPerson contactPhone email",
+        "name shortName contactPerson contactPhone email creditScore creditLevel riskStatus",
       )
       .populate("requirementId");
 
@@ -75,8 +76,9 @@ const getOrderById = async (req, res) => {
     }
 
     const timeline = await getOrderTimeline(req.params.id);
+    const evaluationStatus = await getOrderEvaluationStatus(req.params.id);
 
-    res.json({ order, timeline });
+    res.json({ order, timeline, evaluationStatus });
   } catch (error) {
     res
       .status(500)
@@ -244,7 +246,10 @@ const getCompanyOrders = async (req, res) => {
 
     const orders = await CollaborationOrder.find(query)
       .populate("buyerCompanyId", "name shortName")
-      .populate("supplierCompanyId", "name shortName")
+      .populate(
+        "supplierCompanyId",
+        "name shortName creditScore creditLevel riskStatus",
+      )
       .populate("requirementId", "title capabilityNeeded")
       .skip((page - 1) * limit)
       .limit(Number(limit))
@@ -299,6 +304,16 @@ const getOrderTimelineHandler = async (req, res) => {
   }
 };
 
+const getOrderEvaluationStatusHandler = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const status = await getOrderEvaluationStatus(id);
+    res.json({ evaluationStatus: status });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   getAllOrders,
   getOrderById,
@@ -310,4 +325,5 @@ module.exports = {
   terminateOrderHandler,
   getCompanyOrders,
   getOrderTimelineHandler,
+  getOrderEvaluationStatusHandler,
 };

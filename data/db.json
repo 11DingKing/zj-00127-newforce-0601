@@ -1,6 +1,12 @@
 {
   "Company": [
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区芯创微电子有限公司",
       "shortName": "芯创微",
       "industry": "半导体",
@@ -25,6 +31,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 74,
+      "creditLevel": "normal",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 1,
+      "canAcceptNewOrders": true,
       "name": "经开区晶芯硅片制造有限公司",
       "shortName": "晶芯硅",
       "industry": "半导体制造",
@@ -46,9 +58,17 @@
       "status": "active",
       "_id": "company_jingxingui",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-05T00:00:00.000Z"
+      "updatedAt": "2026-06-06T02:41:16.739Z",
+      "utilizationRate": 0.027999999999999997,
+      "completionRate": 89.28571428571429
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区华创特种材料有限公司",
       "shortName": "华创材料",
       "industry": "新材料",
@@ -73,6 +93,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区封测科技有限公司",
       "shortName": "封测科技",
       "industry": "半导体封测",
@@ -97,6 +123,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区智科装备制造有限公司",
       "shortName": "智科装备",
       "industry": "高端装备",
@@ -121,6 +153,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区联芯科技有限公司",
       "shortName": "联芯科技",
       "industry": "半导体",
@@ -145,6 +183,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区润晶半导体有限公司",
       "shortName": "润晶半导",
       "industry": "半导体制造",
@@ -169,6 +213,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 100,
+      "creditLevel": "excellent",
+      "riskStatus": "normal",
+      "totalEvaluations": 1,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区恒信电子材料有限公司",
       "shortName": "恒信电子",
       "industry": "新材料",
@@ -190,9 +240,17 @@
       "status": "active",
       "_id": "company_hengxin",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-05T00:00:00.000Z"
+      "updatedAt": "2026-06-06T02:39:32.327Z",
+      "utilizationRate": 0.8333333333333334,
+      "completionRate": 88
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区信达封测技术有限公司",
       "shortName": "信达封测",
       "industry": "半导体封测",
@@ -217,6 +275,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "经开区精工智能装备有限公司",
       "shortName": "精工智能",
       "industry": "高端装备",
@@ -241,6 +305,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "测试企业有限公司",
       "shortName": "测试企",
       "industry": "半导体",
@@ -266,6 +336,12 @@
       "utilizationRate": 0
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "接口测试公司",
       "shortName": "测公司",
       "industry": "半导体",
@@ -291,6 +367,12 @@
       "utilizationRate": 0
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "接口测试公司1780675371380",
       "shortName": "测公司",
       "industry": "半导体",
@@ -316,6 +398,12 @@
       "utilizationRate": 0
     },
     {
+      "creditScore": 80,
+      "creditLevel": "good",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalAnomalies": 0,
+      "canAcceptNewOrders": true,
       "name": "接口测试公司1780675402622",
       "shortName": "测公司",
       "industry": "半导体",
@@ -1283,6 +1371,166 @@
       "_id": "intent_agv_pkg",
       "createdAt": "2026-06-05T00:00:00.000Z",
       "updatedAt": "2026-06-05T00:00:00.000Z"
+    }
+  ],
+  "CollaborationEvaluation": [
+    {
+      "orderId": "order_plastic",
+      "evaluatorCompanyId": "company_fengce",
+      "evaluatedCompanyId": "company_hengxin",
+      "role": "buyer",
+      "dimensionScores": [
+        {
+          "dimension": "quality",
+          "score": 5
+        },
+        {
+          "dimension": "timeliness",
+          "score": 5
+        },
+        {
+          "dimension": "cooperation",
+          "score": 4
+        }
+      ],
+      "overallScore": 4.7,
+      "comment": "恒信电子材料供应稳定，质量可靠，配合度良好",
+      "tags": [],
+      "isAnonymous": false,
+      "status": "published",
+      "_id": "eb6b126cd00bdaaab8ca8435",
+      "createdAt": "2026-06-06T02:39:32.326Z",
+      "updatedAt": "2026-06-06T02:39:32.326Z"
+    }
+  ],
+  "PerformanceAnomaly": [
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_jingxingui",
+      "anomalyType": "delivery_overdue",
+      "severity": "minor",
+      "stage": "delivery",
+      "description": "BATCH-002批次交付逾期，原计划6月7日交付，现已逾期2天",
+      "evidence": [],
+      "detectedAt": "2026-06-06T02:41:16.738Z",
+      "detectedBy": "system",
+      "impactOnCredit": 6,
+      "relatedBatchNumber": "BATCH-002",
+      "_id": "324e44fbc898dcb6894a5df0",
+      "createdAt": "2026-06-06T02:41:16.738Z",
+      "updatedAt": "2026-06-06T02:41:16.738Z",
+      "isResolved": false
+    }
+  ],
+  "CompanyCredit": [
+    {
+      "companyId": "company_xinchuangwei",
+      "creditScore": 80,
+      "creditLevel": "good",
+      "_id": "8980969b42dc5483efb94977",
+      "createdAt": "2026-06-06T02:37:12.977Z",
+      "updatedAt": "2026-06-06T02:37:12.977Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 0,
+      "avgTimelinessScore": 0,
+      "avgCooperationScore": 0,
+      "totalAnomalies": 0,
+      "unresolvedAnomalies": 0,
+      "anomaliesLast30Days": 0
+    },
+    {
+      "companyId": "company_hengxin",
+      "creditScore": 100,
+      "creditLevel": "excellent",
+      "_id": "047c266b7b284bd6092a01f1",
+      "createdAt": "2026-06-06T02:39:32.327Z",
+      "updatedAt": "2026-06-06T02:39:32.327Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 1,
+      "totalEvaluationsAsSupplier": 1,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 5,
+      "avgTimelinessScore": 5,
+      "avgCooperationScore": 4,
+      "totalAnomalies": 0,
+      "unresolvedAnomalies": 0,
+      "anomaliesLast30Days": 0,
+      "dimensionBreakdown": [
+        {
+          "dimension": "quality",
+          "avgScore": 5,
+          "count": 1
+        },
+        {
+          "dimension": "timeliness",
+          "avgScore": 5,
+          "count": 1
+        },
+        {
+          "dimension": "cooperation",
+          "avgScore": 4,
+          "count": 1
+        }
+      ],
+      "creditHistory": [
+        {
+          "date": "2026-06-06T02:39:32.327Z",
+          "score": 100,
+          "reason": "收到采购方评价，综合评分4.7",
+          "sourceType": "evaluation",
+          "relatedId": "eb6b126cd00bdaaab8ca8435"
+        }
+      ],
+      "lastEvaluatedAt": "2026-06-06T02:39:32.327Z",
+      "lastCreditUpdateAt": "2026-06-06T02:39:32.327Z"
+    },
+    {
+      "companyId": "company_jingxingui",
+      "creditScore": 74,
+      "creditLevel": "normal",
+      "_id": "48a7614cbfb7fb37eade4c91",
+      "createdAt": "2026-06-06T02:41:16.738Z",
+      "updatedAt": "2026-06-06T02:41:16.738Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 0,
+      "avgTimelinessScore": 0,
+      "avgCooperationScore": 0,
+      "totalAnomalies": 1,
+      "unresolvedAnomalies": 1,
+      "anomaliesLast30Days": 1,
+      "lastCreditUpdateAt": "2026-06-06T02:41:16.738Z",
+      "creditHistory": [
+        {
+          "date": "2026-06-06T02:41:16.738Z",
+          "score": 74,
+          "reason": "发生履约异常：交付逾期(轻微)",
+          "sourceType": "anomaly"
+        }
+      ]
+    },
+    {
+      "companyId": "company_runjing",
+      "creditScore": 80,
+      "creditLevel": "good",
+      "_id": "1ca4255e69eeb36214a9e351",
+      "createdAt": "2026-06-06T02:42:16.738Z",
+      "updatedAt": "2026-06-06T02:42:16.738Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 0,
+      "avgTimelinessScore": 0,
+      "avgCooperationScore": 0,
+      "totalAnomalies": 0,
+      "unresolvedAnomalies": 0,
+      "anomaliesLast30Days": 0
     }
   ]
 }
