@@ -31,11 +31,11 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
-      "creditScore": 74,
+      "creditScore": 62,
       "creditLevel": "normal",
-      "riskStatus": "normal",
+      "riskStatus": "warning",
       "totalEvaluations": 0,
-      "totalAnomalies": 1,
+      "totalAnomalies": 2,
       "canAcceptNewOrders": true,
       "name": "经开区晶芯硅片制造有限公司",
       "shortName": "晶芯硅",
@@ -58,7 +58,7 @@
       "status": "active",
       "_id": "company_jingxingui",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-06T02:41:16.739Z",
+      "updatedAt": "2026-06-06T05:06:52.837Z",
       "utilizationRate": 0.027999999999999997,
       "completionRate": 89.28571428571429
     },
@@ -93,11 +93,11 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
-      "creditScore": 80,
+      "creditScore": 89,
       "creditLevel": "good",
       "riskStatus": "normal",
-      "totalEvaluations": 0,
-      "totalAnomalies": 0,
+      "totalEvaluations": 1,
+      "totalAnomalies": 1,
       "canAcceptNewOrders": true,
       "name": "经开区封测科技有限公司",
       "shortName": "封测科技",
@@ -120,7 +120,9 @@
       "status": "active",
       "_id": "company_fengce",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-05T00:00:00.000Z"
+      "updatedAt": "2026-06-06T05:06:52.873Z",
+      "utilizationRate": 0.000175,
+      "completionRate": 85.71428571428571
     },
     {
       "creditScore": 80,
@@ -153,12 +155,12 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
-      "creditScore": 80,
-      "creditLevel": "good",
+      "creditScore": 14,
+      "creditLevel": "restricted",
       "riskStatus": "normal",
       "totalEvaluations": 0,
-      "totalAnomalies": 0,
-      "canAcceptNewOrders": true,
+      "totalAnomalies": 6,
+      "canAcceptNewOrders": false,
       "name": "经开区联芯科技有限公司",
       "shortName": "联芯科技",
       "industry": "半导体",
@@ -180,7 +182,11 @@
       "status": "active",
       "_id": "company_lianxin",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-05T00:00:00.000Z"
+      "updatedAt": "2026-06-06T05:06:53.127Z",
+      "utilizationRate": 66.66666666666666,
+      "completionRate": 90,
+      "placedOnObservationAt": "2026-06-06T05:06:52.909Z",
+      "suspendedAt": "2026-06-06T05:06:52.920Z"
     },
     {
       "creditScore": 80,
@@ -1401,6 +1407,34 @@
       "_id": "eb6b126cd00bdaaab8ca8435",
       "createdAt": "2026-06-06T02:39:32.326Z",
       "updatedAt": "2026-06-06T02:39:32.326Z"
+    },
+    {
+      "orderId": "order_plastic",
+      "evaluatorCompanyId": "company_hengxin",
+      "evaluatedCompanyId": "company_fengce",
+      "role": "supplier",
+      "dimensionScores": [
+        {
+          "dimension": "quality",
+          "score": 4
+        },
+        {
+          "dimension": "timeliness",
+          "score": 5
+        },
+        {
+          "dimension": "cooperation",
+          "score": 5
+        }
+      ],
+      "overallScore": 4.7,
+      "comment": "配合良好",
+      "tags": [],
+      "isAnonymous": false,
+      "status": "published",
+      "_id": "2f193abcedac4481a8c8ac6f",
+      "createdAt": "2026-06-06T05:06:16.815Z",
+      "updatedAt": "2026-06-06T05:06:16.815Z"
     }
   ],
   "PerformanceAnomaly": [
@@ -1419,6 +1453,135 @@
       "_id": "324e44fbc898dcb6894a5df0",
       "createdAt": "2026-06-06T02:41:16.738Z",
       "updatedAt": "2026-06-06T02:41:16.738Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_jingxingui",
+      "anomalyType": "production_overdue",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "量产逾期",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.836Z",
+      "detectedBy": "system",
+      "impactOnCredit": 12,
+      "_id": "8f49e56d413c06047f611c19",
+      "createdAt": "2026-06-06T05:06:52.836Z",
+      "updatedAt": "2026-06-06T05:06:52.836Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_iot_mcu",
+      "companyId": "company_fengce",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "delivery",
+      "description": "交付批次B-01验收不合格",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.872Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "relatedBatchNumber": "B-01",
+      "_id": "10ac2933c3efe0ede3ec8b7d",
+      "createdAt": "2026-06-06T05:06:52.872Z",
+      "updatedAt": "2026-06-06T05:06:52.873Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_lianxin",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "验收不合格#1",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.885Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "_id": "e35db62638093ad49272c98c",
+      "createdAt": "2026-06-06T05:06:52.885Z",
+      "updatedAt": "2026-06-06T05:06:52.885Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_lianxin",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "验收不合格#2",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.897Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "_id": "f65e521e761dcf7007e2132a",
+      "createdAt": "2026-06-06T05:06:52.897Z",
+      "updatedAt": "2026-06-06T05:06:52.897Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_lianxin",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "验收不合格#3",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.908Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "_id": "21cc4431c41a5133857f1f63",
+      "createdAt": "2026-06-06T05:06:52.908Z",
+      "updatedAt": "2026-06-06T05:06:52.908Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_lianxin",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "验收不合格#4",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.920Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "_id": "5126bc43b28a5434d2a843d7",
+      "createdAt": "2026-06-06T05:06:52.920Z",
+      "updatedAt": "2026-06-06T05:06:52.920Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_lianxin",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "验收不合格#5",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.932Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "_id": "9b48453cb4527189b97dea92",
+      "createdAt": "2026-06-06T05:06:52.932Z",
+      "updatedAt": "2026-06-06T05:06:52.932Z",
+      "isResolved": false
+    },
+    {
+      "orderId": "order_ai_wafer",
+      "companyId": "company_lianxin",
+      "anomalyType": "acceptance_fail",
+      "severity": "major",
+      "stage": "mass_production",
+      "description": "验收不合格#6",
+      "evidence": [],
+      "detectedAt": "2026-06-06T05:06:52.943Z",
+      "detectedBy": "system",
+      "impactOnCredit": 11,
+      "_id": "41819156803055d5dccbbbd9",
+      "createdAt": "2026-06-06T05:06:52.943Z",
+      "updatedAt": "2026-06-06T05:06:52.943Z",
       "isResolved": false
     }
   ],
@@ -1489,27 +1652,39 @@
     },
     {
       "companyId": "company_jingxingui",
-      "creditScore": 74,
+      "creditScore": 62,
       "creditLevel": "normal",
       "_id": "48a7614cbfb7fb37eade4c91",
       "createdAt": "2026-06-06T02:41:16.738Z",
-      "updatedAt": "2026-06-06T02:41:16.738Z",
-      "riskStatus": "normal",
+      "updatedAt": "2026-06-06T05:06:52.837Z",
+      "riskStatus": "warning",
       "totalEvaluations": 0,
       "totalEvaluationsAsSupplier": 0,
       "totalEvaluationsAsBuyer": 0,
       "avgQualityScore": 0,
       "avgTimelinessScore": 0,
       "avgCooperationScore": 0,
-      "totalAnomalies": 1,
-      "unresolvedAnomalies": 1,
-      "anomaliesLast30Days": 1,
-      "lastCreditUpdateAt": "2026-06-06T02:41:16.738Z",
+      "totalAnomalies": 2,
+      "unresolvedAnomalies": 2,
+      "anomaliesLast30Days": 2,
+      "lastCreditUpdateAt": "2026-06-06T05:06:52.837Z",
       "creditHistory": [
         {
           "date": "2026-06-06T02:41:16.738Z",
           "score": 74,
           "reason": "发生履约异常：交付逾期(轻微)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.837Z",
+          "score": 62,
+          "reason": "发生履约异常：量产逾期(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.837Z",
+          "score": 62,
+          "reason": "近30天异常2次或信用分低于60，风险预警",
           "sourceType": "anomaly"
         }
       ]
@@ -1531,6 +1706,143 @@
       "totalAnomalies": 0,
       "unresolvedAnomalies": 0,
       "anomaliesLast30Days": 0
+    },
+    {
+      "companyId": "company_fengce",
+      "creditScore": 89,
+      "creditLevel": "good",
+      "_id": "ca90d94210fdda0d48a838fc",
+      "createdAt": "2026-06-06T05:06:16.815Z",
+      "updatedAt": "2026-06-06T05:06:52.873Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 1,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 1,
+      "avgQualityScore": 4,
+      "avgTimelinessScore": 5,
+      "avgCooperationScore": 5,
+      "totalAnomalies": 1,
+      "unresolvedAnomalies": 1,
+      "anomaliesLast30Days": 1,
+      "dimensionBreakdown": [
+        {
+          "dimension": "quality",
+          "avgScore": 4,
+          "count": 1
+        },
+        {
+          "dimension": "timeliness",
+          "avgScore": 5,
+          "count": 1
+        },
+        {
+          "dimension": "cooperation",
+          "avgScore": 5,
+          "count": 1
+        }
+      ],
+      "creditHistory": [
+        {
+          "date": "2026-06-06T05:06:16.815Z",
+          "score": 100,
+          "reason": "收到供应方评价，综合评分4.7",
+          "sourceType": "evaluation",
+          "relatedId": "2f193abcedac4481a8c8ac6f"
+        },
+        {
+          "date": "2026-06-06T05:06:52.873Z",
+          "score": 89,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        }
+      ],
+      "lastEvaluatedAt": "2026-06-06T05:06:16.815Z",
+      "lastCreditUpdateAt": "2026-06-06T05:06:52.873Z"
+    },
+    {
+      "companyId": "company_lianxin",
+      "creditScore": 14,
+      "creditLevel": "restricted",
+      "_id": "3142ffd1976ec827df87636f",
+      "createdAt": "2026-06-06T05:06:52.885Z",
+      "updatedAt": "2026-06-06T05:06:53.127Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 0,
+      "avgTimelinessScore": 0,
+      "avgCooperationScore": 0,
+      "totalAnomalies": 6,
+      "unresolvedAnomalies": 6,
+      "anomaliesLast30Days": 6,
+      "lastCreditUpdateAt": "2026-06-06T05:06:53.127Z",
+      "creditHistory": [
+        {
+          "date": "2026-06-06T05:06:52.886Z",
+          "score": 69,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.897Z",
+          "score": 58,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.897Z",
+          "score": 58,
+          "reason": "近30天异常2次或信用分低于60，风险预警",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.909Z",
+          "score": 47,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.909Z",
+          "score": 47,
+          "reason": "近30天异常3次或信用分低于50，列入观察名单",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.920Z",
+          "score": 36,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.920Z",
+          "score": 36,
+          "reason": "近30天异常4次或信用分低于40，触发暂停撮合",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.932Z",
+          "score": 25,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:52.943Z",
+          "score": 14,
+          "reason": "发生履约异常：验收不合格(严重)",
+          "sourceType": "anomaly"
+        },
+        {
+          "date": "2026-06-06T05:06:53.127Z",
+          "score": 14,
+          "reason": "测试解除",
+          "sourceType": "adjustment"
+        }
+      ],
+      "placedOnObservationAt": null,
+      "observationReason": null,
+      "suspendedAt": null,
+      "suspensionReason": null
     }
   ]
 }
