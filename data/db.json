@@ -93,11 +93,11 @@
       "updatedAt": "2026-06-05T00:00:00.000Z"
     },
     {
-      "creditScore": 80,
-      "creditLevel": "good",
+      "creditScore": 60,
+      "creditLevel": "normal",
       "riskStatus": "normal",
-      "totalEvaluations": 1,
-      "totalAnomalies": 0,
+      "totalEvaluations": 0,
+      "totalAnomalies": 1,
       "canAcceptNewOrders": true,
       "name": "经开区封测科技有限公司",
       "shortName": "封测科技",
@@ -120,7 +120,7 @@
       "status": "active",
       "_id": "company_fengce",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-06T06:39:17.270Z",
+      "updatedAt": "2026-06-06T07:07:34.037Z",
       "utilizationRate": 0.000175,
       "completionRate": 85.71428571428571
     },
@@ -832,7 +832,7 @@
       "unit": "颗",
       "totalPrice": 7500000,
       "deliveryCycle": 60,
-      "currentStage": "prototyping",
+      "currentStage": "terminated",
       "prototypeRequired": true,
       "prototypeRetries": 0,
       "maxPrototypeRetries": 3,
@@ -916,7 +916,7 @@
       ],
       "totalDelivered": 0,
       "totalAccepted": 0,
-      "status": "active",
+      "status": "terminated",
       "signedByBuyer": true,
       "signedBySupplier": true,
       "signedAt": "2026-05-21T00:00:00.000Z",
@@ -935,12 +935,21 @@
         {
           "stage": "prototyping",
           "enteredAt": "2026-05-21T00:00:00.000Z",
-          "operator": "system"
+          "operator": "system",
+          "exitedAt": "2026-06-06T07:07:34.036Z"
+        },
+        {
+          "stage": "terminated",
+          "enteredAt": "2026-06-06T07:07:34.036Z",
+          "remarks": "",
+          "operator": "admin"
         }
       ],
       "_id": "order_iot_mcu",
       "createdAt": "2026-06-05T00:00:00.000Z",
-      "updatedAt": "2026-06-05T00:00:00.000Z"
+      "updatedAt": "2026-06-06T07:07:34.037Z",
+      "terminatedAt": "2026-06-06T07:07:34.036Z",
+      "terminationReason": ""
     },
     {
       "orderNumber": "CO-20260605-0003",
@@ -1516,6 +1525,22 @@
       "createdAt": "2026-06-06T06:38:52.689Z",
       "updatedAt": "2026-06-06T06:38:52.689Z",
       "isResolved": false
+    },
+    {
+      "orderId": "order_iot_mcu",
+      "companyId": "company_fengce",
+      "anomalyType": "order_terminated",
+      "severity": "critical",
+      "stage": "prototyping",
+      "description": "订单异常终止：未说明原因",
+      "evidence": [],
+      "detectedAt": "2026-06-06T07:07:34.036Z",
+      "detectedBy": "system",
+      "impactOnCredit": 20,
+      "_id": "532d0fcc3ba27fedc78513a9",
+      "createdAt": "2026-06-06T07:07:34.036Z",
+      "updatedAt": "2026-06-06T07:07:34.037Z",
+      "isResolved": false
     }
   ],
   "CompanyCredit": [
@@ -1608,6 +1633,51 @@
       "_id": "8dcb3d9a65094bd79a068f00",
       "createdAt": "2026-06-06T06:36:48.852Z",
       "updatedAt": "2026-06-06T06:36:48.853Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 0,
+      "avgTimelinessScore": 0,
+      "avgCooperationScore": 0,
+      "totalAnomalies": 0,
+      "unresolvedAnomalies": 0,
+      "anomaliesLast30Days": 0
+    },
+    {
+      "companyId": "company_fengce",
+      "creditScore": 60,
+      "creditLevel": "normal",
+      "_id": "4e18eec5b061072a226dbe27",
+      "createdAt": "2026-06-06T07:07:34.037Z",
+      "updatedAt": "2026-06-06T07:07:34.037Z",
+      "riskStatus": "normal",
+      "totalEvaluations": 0,
+      "totalEvaluationsAsSupplier": 0,
+      "totalEvaluationsAsBuyer": 0,
+      "avgQualityScore": 0,
+      "avgTimelinessScore": 0,
+      "avgCooperationScore": 0,
+      "totalAnomalies": 1,
+      "unresolvedAnomalies": 1,
+      "anomaliesLast30Days": 1,
+      "lastCreditUpdateAt": "2026-06-06T07:07:34.037Z",
+      "creditHistory": [
+        {
+          "date": "2026-06-06T07:07:34.037Z",
+          "score": 60,
+          "reason": "发生履约异常：订单异常终止(重大)",
+          "sourceType": "anomaly"
+        }
+      ]
+    },
+    {
+      "companyId": "company_jingxingui",
+      "creditScore": 80,
+      "creditLevel": "good",
+      "_id": "8b2006725ec1c4d47959c7d3",
+      "createdAt": "2026-06-06T10:13:15.077Z",
+      "updatedAt": "2026-06-06T10:13:15.077Z",
       "riskStatus": "normal",
       "totalEvaluations": 0,
       "totalEvaluationsAsSupplier": 0,
