@@ -9,6 +9,33 @@ const {
 
 const toStr = (v) => (v == null ? null : String(v));
 
+const checkSpecificationsMatch = (
+  companyCapability,
+  requirement,
+  companyDescription = "",
+) => {
+  const reqSpecs = (requirement.specifications || []).map((s) =>
+    String(s).toLowerCase().trim(),
+  );
+  if (reqSpecs.length === 0) return true;
+
+  const capDesc = String(companyCapability.description || "").toLowerCase();
+  const compDesc = String(companyDescription || "").toLowerCase();
+  const combinedText = `${capDesc} ${compDesc}`;
+
+  let matchedCount = 0;
+  for (const spec of reqSpecs) {
+    if (spec && combinedText.includes(spec)) {
+      matchedCount++;
+    }
+  }
+
+  if (reqSpecs.length <= 2) {
+    return matchedCount >= 1;
+  }
+  return matchedCount >= Math.ceil(reqSpecs.length * 0.3);
+};
+
 const calculateMatchScore = (company, requirement) => {
   let score = 0;
 
@@ -16,6 +43,10 @@ const calculateMatchScore = (company, requirement) => {
     (c) => c.type === requirement.capabilityNeeded,
   );
   if (!capability) return 0;
+
+  if (!checkSpecificationsMatch(capability, requirement, company.description)) {
+    return 0;
+  }
 
   score += 30;
 
@@ -99,6 +130,16 @@ const findMatchingCompanies = async (requirementId, limit = 5) => {
     (c) => toStr(c._id) !== toStr(requirement.companyId),
   );
 
+  filtered = filtered.filter((company) => {
+    const capability = (company.capabilities || []).find(
+      (c) => c.type === requirement.capabilityNeeded,
+    );
+    return (
+      capability &&
+      checkSpecificationsMatch(capability, requirement, company.description)
+    );
+  });
+
   const eligibleByCredit = [];
   for (const company of filtered) {
     const check = await checkCanAcceptNewOrders(company._id);
@@ -113,10 +154,12 @@ const findMatchingCompanies = async (requirementId, limit = 5) => {
     requirement.quantity,
   );
 
-  const scoredCompanies = eligibleCompanies.map((company) => ({
-    ...company,
-    matchScore: calculateMatchScore(company, requirement),
-  }));
+  const scoredCompanies = eligibleCompanies
+    .map((company) => ({
+      ...company,
+      matchScore: calculateMatchScore(company, requirement),
+    }))
+    .filter((c) => c.matchScore > 0);
 
   scoredCompanies.sort((a, b) => b.matchScore - a.matchScore);
 
@@ -142,9 +185,19 @@ const findMatchingRequirements = async (companyId, limit = 10) => {
     capabilityNeeded: { $in: capabilityTypes },
   }).populate("companyId", "name shortName");
 
-  const filtered = openRequirements.filter(
+  let filtered = openRequirements.filter(
     (r) => toStr(r.companyId && (r.companyId._id || r.companyId)) !== cid,
   );
+
+  filtered = filtered.filter((requirement) => {
+    const capability = (company.capabilities || []).find(
+      (c) => c.type === requirement.capabilityNeeded,
+    );
+    return (
+      capability &&
+      checkSpecificationsMatch(capability, requirement, company.description)
+    );
+  });
 
   const scoredRequirements = [];
   for (const requirement of filtered) {
@@ -161,13 +214,16 @@ const findMatchingRequirements = async (companyId, limit = 10) => {
     );
 
     if (eligible.length > 0) {
-      const obj = requirement.toObject
-        ? requirement.toObject()
-        : { ...requirement };
-      scoredRequirements.push({
-        ...obj,
-        matchScore: calculateMatchScore(company, requirement),
-      });
+      const score = calculateMatchScore(company, requirement);
+      if (score > 0) {
+        const obj = requirement.toObject
+          ? requirement.toObject()
+          : { ...requirement };
+        scoredRequirements.push({
+          ...obj,
+          matchScore: score,
+        });
+      }
     }
   }
 
@@ -207,4 +263,5 @@ module.exports = {
   findMatchingCompanies,
   findMatchingRequirements,
   getMatchRecommendations,
+  checkSpecificationsMatch,
 };

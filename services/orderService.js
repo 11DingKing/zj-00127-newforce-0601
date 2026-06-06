@@ -114,6 +114,8 @@ const generateDeliveryBatches = (totalQuantity, deliveryCycle, unit) => {
   return batches;
 };
 
+const TERMINAL_STAGES = ["completed", "terminated"];
+
 const advanceStage = async (
   orderId,
   targetStage,
@@ -126,6 +128,12 @@ const advanceStage = async (
     throw new Error("Order not found");
   }
 
+  if (TERMINAL_STAGES.includes(order.currentStage)) {
+    throw new Error(
+      `Order is already ${order.currentStage}, cannot advance stage`,
+    );
+  }
+
   const currentIndex = ORDER_STAGES.indexOf(order.currentStage);
   const targetIndex = ORDER_STAGES.indexOf(targetStage);
 
@@ -133,11 +141,14 @@ const advanceStage = async (
     throw new Error("Invalid target stage");
   }
 
-  if (targetIndex <= currentIndex && targetStage !== "terminated") {
+  if (
+    TERMINAL_STAGES.includes(targetStage) === false &&
+    targetIndex <= currentIndex
+  ) {
     throw new Error("Can only advance to a later stage");
   }
 
-  if (order.status !== "active" && targetStage !== "terminated") {
+  if (order.status !== "active" && !TERMINAL_STAGES.includes(targetStage)) {
     throw new Error("Order is not active");
   }
 
@@ -186,6 +197,12 @@ const submitPrototype = async (orderId, prototypeData, operator = "system") => {
     throw new Error("Order not found");
   }
 
+  if (TERMINAL_STAGES.includes(order.currentStage)) {
+    throw new Error(
+      `Order is already ${order.currentStage}, cannot submit prototype`,
+    );
+  }
+
   if (order.currentStage !== "prototyping") {
     throw new Error("Order is not in prototyping stage");
   }
@@ -216,6 +233,12 @@ const reviewPrototype = async (
   const order = await CollaborationOrder.findById(oid);
   if (!order) {
     throw new Error("Order not found");
+  }
+
+  if (TERMINAL_STAGES.includes(order.currentStage)) {
+    throw new Error(
+      `Order is already ${order.currentStage}, cannot review prototype`,
+    );
   }
 
   if (order.currentStage !== "prototyping") {
@@ -285,6 +308,12 @@ const submitDelivery = async (
     throw new Error("Order not found");
   }
 
+  if (TERMINAL_STAGES.includes(order.currentStage)) {
+    throw new Error(
+      `Order is already ${order.currentStage}, cannot submit delivery`,
+    );
+  }
+
   if (!["mass_production", "delivery"].includes(order.currentStage)) {
     throw new Error("Order is not in delivery stage");
   }
@@ -334,6 +363,12 @@ const acceptDelivery = async (
   const order = await CollaborationOrder.findById(oid);
   if (!order) {
     throw new Error("Order not found");
+  }
+
+  if (TERMINAL_STAGES.includes(order.currentStage)) {
+    throw new Error(
+      `Order is already ${order.currentStage}, cannot accept delivery`,
+    );
   }
 
   if (order.currentStage !== "delivery") {

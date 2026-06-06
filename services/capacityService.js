@@ -4,6 +4,13 @@ const CollaborationOrder = require("../models/CollaborationOrder");
 const CAPACITY_THRESHOLD = 0.9;
 const toStr = (v) => (v == null ? null : String(v));
 
+const OCCUPYING_STAGES = [
+  "negotiation",
+  "prototyping",
+  "mass_production",
+  "delivery",
+];
+
 const calculateCompanyCapacity = async (companyId, capabilityType) => {
   const cid = toStr(companyId);
   const company = await Company.findById(cid);
@@ -23,10 +30,8 @@ const calculateCompanyCapacity = async (companyId, capabilityType) => {
     (o) =>
       toStr(o.supplierCompanyId) === cid &&
       o.capabilityType === capabilityType &&
-      o.status === "active" &&
-      ["negotiation", "prototyping", "mass_production", "delivery"].includes(
-        o.currentStage,
-      ),
+      o.currentStage &&
+      OCCUPYING_STAGES.includes(o.currentStage),
   );
 
   const committedCapacity = activeOrders.reduce(
