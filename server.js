@@ -27,6 +27,7 @@ app.use("/api/orders", require("./routes/orders"));
 app.use("/api/analytics", require("./routes/analytics"));
 app.use("/api/credits", require("./routes/credits"));
 app.use("/api/risk", require("./routes/risk"));
+app.use("/api/collaboration", require("./routes/collaboration"));
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
